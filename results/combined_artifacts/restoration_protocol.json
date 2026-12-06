@@ -1,0 +1,32 @@
+{
+    "exposure_parameters": {
+        "ICDAR": {
+            "clip": 2,
+            "tiles": 8,
+            "a": 1.0,
+            "sigma": 3
+        },
+        "Personal": {
+            "clip": 1,
+            "tiles": 8,
+            "a": 1.0,
+            "sigma": 3
+        }
+    },
+    "wiener_K": 0.01,
+    "modified_wiener_K": 0.01,
+    "modified_wiener_padding": true,
+    "modified_wiener_taper": true,
+    "methods": [
+        "untreated",
+        "clahe_only",
+        "wiener_only",
+        "adaptive_only",
+        "modified_only",
+        "conv_E_D",
+        "conv_D_E",
+        "prop_E_D",
+        "prop_D_E"
+    ],
+    "parameter_selection": "Frozen parameters from individual experiments"
+}
