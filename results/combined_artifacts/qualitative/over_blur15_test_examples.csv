@@ -1,0 +1,7 @@
+scene,word_idx,gt,conv_D_E,conv_E_D,dl_D_E,dl_E_D,prop_D_E,prop_E_D,untreated,restored_correct,word_length
+personal_1,0,Supplemental,True,True,True,False,True,True,False,5,12
+personal_10,2,Equipment,True,True,True,False,True,True,False,5,9
+personal_1,3,Today,True,True,True,False,True,True,False,5,5
+personal_1,2,Here,True,True,True,False,True,True,False,5,4
+personal_1,1,Instruction,True,False,True,False,False,True,False,3,11
+personal_3,3,1,False,False,True,True,False,False,False,2,1
