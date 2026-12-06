@@ -1,0 +1,4 @@
+﻿670 379 958 432 "Supplemental"
+705 436 927 477 "Instruction"
+689 502 795 537 "Here"
+808 491 951 536 "Today"
