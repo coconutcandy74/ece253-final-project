@@ -1,0 +1,10 @@
+file,expected_rows,actual_rows,status
+combined_manifest.csv,126,126,PASS
+traditional_manifest.csv,1134,1134,PASS
+dl_manifest.csv,504,504,PASS
+all_restoration_manifest.csv,1638,1638,PASS
+combined_word_results.csv,6942,6942,PASS
+combined_image_metrics.csv,1638,1638,PASS
+combined_summary.csv,390,390,PASS
+order_comparison.csv,90,90,PASS
+dl_runtime.csv,24,24,PASS

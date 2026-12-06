@@ -1,0 +1,23 @@
+{
+  "icdar_100": "development",
+  "icdar_118": "development",
+  "icdar_151": "development",
+  "icdar_164": "development",
+  "icdar_175": "development",
+  "icdar_187": "development",
+  "icdar_213": "development",
+  "icdar_214": "development",
+  "icdar_222": "development",
+  "icdar_302": "development",
+  "icdar_323": "development",
+  "personal_1": "test",
+  "personal_10": "test",
+  "personal_11": "development",
+  "personal_13": "development",
+  "personal_2": "test",
+  "personal_3": "test",
+  "personal_4": "development",
+  "personal_5": "test",
+  "personal_6": "development",
+  "personal_7": "development"
+}
