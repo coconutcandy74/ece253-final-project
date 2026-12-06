@@ -1,0 +1,13 @@
+numpy
+opencv-python
+pandas
+matplotlib
+scikit-image
+pytesseract
+Pillow
+torch
+torchvision
+natsort
+tqdm
+huggingface_hub
+gdown
