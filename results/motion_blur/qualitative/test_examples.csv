@@ -1,0 +1,8 @@
+scene,word_idx,gt,mprnet,pad,padtaper,untreated,wiener,restored_correct,word_length
+personal_1,1,Instruction,True,True,True,False,True,4,11
+personal_10,2,Equipment,True,True,True,False,True,4,9
+personal_1,3,Today,True,True,True,False,True,4,5
+personal_3,0,VIDEO,True,True,True,False,True,4,5
+personal_3,2,BOOTH,True,True,True,False,True,4,5
+personal_1,2,Here,True,True,True,False,True,4,4
+personal_3,3,1,True,True,True,False,True,4,1

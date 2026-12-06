@@ -1,0 +1,2 @@
+scene,word_idx,gt,mprnet,pad,padtaper,untreated,wiener
+icdar_100,0,Footpath,False,True,False,True,False

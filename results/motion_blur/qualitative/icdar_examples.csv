@@ -1,0 +1,16 @@
+scene,word_idx,gt,mprnet,pad,padtaper,untreated,wiener,restored_correct,word_length
+icdar_100,4,Greenstead,True,True,True,False,True,4,10
+icdar_151,6,Warehouse,True,True,True,False,True,4,9
+icdar_151,0,Drivers,True,True,True,False,True,4,7
+icdar_175,1,footway,True,True,True,False,True,4,7
+icdar_151,4,report,True,True,True,False,True,4,6
+icdar_151,2,here,True,True,True,False,True,4,4
+icdar_187,1,lock,True,True,True,False,True,4,4
+icdar_151,3,and,True,True,True,False,True,4,3
+icdar_175,2,for,True,True,True,False,True,4,3
+icdar_175,4,yds,True,True,True,False,True,4,3
+icdar_151,5,to,True,True,True,False,True,4,2
+icdar_175,0,No,True,True,True,False,True,4,2
+icdar_175,3,450,True,True,True,False,False,3,3
+icdar_151,1,stop,True,False,False,False,False,1,4
+icdar_214,3,Hire,True,False,False,False,False,1,4
