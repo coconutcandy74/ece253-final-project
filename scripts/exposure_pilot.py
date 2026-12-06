@@ -5,7 +5,7 @@ ECE 253 — exposure half: simulated under/overexposure (sRGB -> linear, gain 2^
 -> frozen Tesseract word recognition. Same scene loader, crop rule and OCR settings as blur_pilot.py.
 
 Inputs: a folder with reference images and ICDAR-style ground truth
-  Dataset/image_151.jpg   Dataset/gt_151.txt        (gt lines: x1 y1 x2 y2 "word"  or  x1, y1, x2, y2, "word")
+  dataset/image_151.jpg   dataset/gt_151.txt        (gt lines: x1 y1 x2 y2 "word"  or  x1, y1, x2, y2, "word")
 
 Usage
   python exposure_pilot.py --data Dataset --out exposure_results --export-inputs ecm_in

@@ -58,9 +58,9 @@ Deblurring substantially improves severe-blur OCR. For the learned pair, deblurr
 ## Reproduction
 Use Google Colab with a CUDA GPU (Tesla T4 in our experiments), Tesseract 5 and Python dependencies in requirements.txt. The notebooks contain model setup and inference instructions.
 
-1. Obtain authorized copies of the reference datasets and pretrained checkpoints.
-2. Prepare a Drive project directory containing Dataset/, Personal_dataset/, checkpoints/, and copies of the notebooks. Images and ground truth must be paired by filename (e.g., 151.jpg and gt_151.txt). Ground-truth lines contain x1 y1 x2 y2 "word".
-3. Set the notebook PROJECT paths to your Drive folder. Preserve the exposure notebook filenames because the main notebook extracts exposure code from them.
+1. Clone this repository. The 11 ICDAR scenes and 10 personally collected scenes, with their corresponding word annotations, are included in `dataset/` and `personal_dataset/`. Obtain the pretrained checkpoints separately.
+2. Prepare a Google Drive project directory containing `dataset/`, `personal_dataset/`, `checkpoints/`, and copies of the three notebooks from `notebooks/`. Preserve directory and notebook filename capitalization. Images and ground truth are paired by filename (e.g., `151.jpg` and `gt_151.txt`). Ground-truth lines contain `x1 y1 x2 y2 "word"`.
+3. Set `PROJECT` in each notebook to the same Google Drive project folder. Preserve the exposure notebook filenames because the main notebook extracts exposure code from them.
 4. Run the two exposure notebooks for exposure-only experiments, and ECE253_restoration_final.ipynb in order for blur and combined experiments. The standalone scripts are extracted from notebook code cells.
 5. For pretrained weights and upstream dependencies, consult [MPRNet](https://github.com/swz30/MPRNet) and [ExposureCorrection](https://github.com/yamand16/ExposureCorrection). Required checkpoint names: model_deblurring.pth and 100_net_G.pth.
 
@@ -68,9 +68,13 @@ Use Google Colab with a CUDA GPU (Tesla T4 in our experiments), Tesseract 5 and 
 The dataset is small and degradations are synthetic. Wiener receives the ground-truth PSF, unlike MPRNet. Exposure settings were selected on scenes also used for reporting; the five-scene subset is not strictly independent for combined evaluation. Deep-model runtime includes startup and I/O, while traditional timing measures processing. Fine-grained combined ablations were not completed.
 
 ## Repository contents
+- `dataset/`: 11 ICDAR 2013 reference images and 11 ground-truth annotation files.
+- `personal_dataset/`: 10 personally collected reference images and 10 ground-truth annotation files.
 - notebooks/: final experiment notebooks (execution outputs and personal execution metadata removed).
 - scripts/: reusable restoration and evaluation code.
-- results/: exported experiment tables and protocols.
+- `results/exposure/`: ICDAR exposure pilot summary, OCR records, runtime tables, protocol and example figures. The separately exported personal exposure results are not included; use the personal exposure notebook to regenerate them.
+- `results/motion_blur/`: motion deblurring evaluation tables, protocols and qualitative examples.
+- `results/combined_artifacts/`: combined restoration evaluation tables, protocols and available figures.
 - docs/: revised project proposal.
 
-Slides, obsolete pilots, raw images, third-party weights and bulk derived images are excluded. Obtain authorized data and model copies separately. Third-party materials remain subject to their original terms.
+Slides, obsolete pilot notebooks, third-party weights and bulk derived images are excluded. The included reference images and annotations remain subject to applicable original dataset terms; inclusion does not grant a new license. Obtain pretrained weights from their respective upstream projects.
