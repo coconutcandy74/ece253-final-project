@@ -1,0 +1,4 @@
+dataset,scenes,total_words,eligible_words,eligible_chars,invalid_boxes,malformed_lines
+ICDAR,11,54,52,299,0,0
+Personal,10,39,37,216,0,0
+Total,21,93,89,515,0,0
