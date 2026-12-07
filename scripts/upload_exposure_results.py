@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy final Drive exports into this clone and optionally commit/push them."""
+"""Copy Drive exports unchanged; optionally summarize them and commit/push."""
 
 import argparse
 import csv
@@ -22,29 +22,36 @@ EXPORTS = (
 )
 
 
-def prepare_exports(project, repository):
+def prepare_exports(project, repository, summarize=False):
     missing = [str(project / source / name)
                for source, _ in EXPORTS for name in FILES
                if not (project / source / name).is_file()]
     if missing:
         raise ValueError('Missing Drive files:\n' + '\n'.join(missing))
 
-    # Validate before copying anything or creating a commit.
-    records = build_summary(project / 'exposure_results',
-                            project / 'personal_exposure_results')
+    # Transferring files does not require rerunning or validating evaluation.
+    # Strict result validation is requested only with --summarize.
+    records = None
+    if summarize:
+        records = build_summary(project / 'exposure_results',
+                                project / 'personal_exposure_results')
     for source, destination in EXPORTS:
         target = repository / 'results' / destination
         target.mkdir(parents=True, exist_ok=True)
         for name in FILES:
             shutil.copy2(project / source / name, target / name)
 
-    summary_path = repository / 'results/exposure_summary.csv'
-    with summary_path.open('w', newline='', encoding='utf-8') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(records[0]))
-        writer.writeheader()
-        writer.writerows(records)
-    print('Copied 16 result files and generated the pooled exposure summary.')
-    return ['results/exposure', 'results/exposure_personal', 'results/exposure_summary.csv']
+    paths = ['results/exposure', 'results/exposure_personal']
+    print('Copied the 16 result files unchanged. No evaluation was run.')
+    if records is not None:
+        summary_path = repository / 'results/exposure_summary.csv'
+        with summary_path.open('w', newline='', encoding='utf-8') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+            writer.writeheader()
+            writer.writerows(records)
+        paths.append('results/exposure_summary.csv')
+        print('Validated the records and generated the pooled exposure summary.')
+    return paths
 
 
 def main():
@@ -53,6 +60,8 @@ def main():
                         default=Path('/content/drive/MyDrive/ECE253'))
     parser.add_argument('--push', action='store_true',
                         help='Commit the result files and push to origin/main.')
+    parser.add_argument('--summarize', action='store_true',
+                        help='Also validate complete evaluation records and generate the pooled summary.')
     args = parser.parse_args()
     repository = Path(__file__).resolve().parents[1]
 
@@ -74,7 +83,7 @@ def main():
         git('pull', '--ff-only', 'origin', 'main')
 
     try:
-        paths = prepare_exports(args.project, repository)
+        paths = prepare_exports(args.project, repository, summarize=args.summarize)
     except (ValueError, KeyError) as error:
         raise SystemExit(f'[error] {error}') from error
 
@@ -88,12 +97,12 @@ def main():
     git('add', '--', *paths)
     changed = subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=repository)
     if changed.returncode == 0:
-        print('GitHub already contains these result files. No new commit is needed.')
-        return
-    if changed.returncode != 1:
+        print('No new file changes. Checking that the branch is pushed.')
+    elif changed.returncode != 1:
         raise SystemExit('Could not inspect the staged changes.')
-    git('diff', '--cached', '--check')
-    git('commit', '-m', 'Archive final public and personal exposure results')
+    else:
+        git('diff', '--cached', '--check')
+        git('commit', '-m', 'Archive public and personal exposure result exports')
     git('push', 'origin', 'main')
     commit = git('rev-parse', 'HEAD', capture=True).stdout.strip()
     print(f'Uploaded: https://github.com/coconutcandy74/ece253-final-project/commit/{commit}')

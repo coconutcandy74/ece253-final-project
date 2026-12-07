@@ -142,17 +142,17 @@ For `MyDrive/ECE253`, copy the following files. Use Section 8 final exports and 
 
 The public `runtime_details.csv`, `runtime_summary.csv`, and `runtime_info.txt` already exist. Replace them together if regenerated or if settings differ from the final accuracy export. Personal exports should contain 10 scenes and 37 words; public exports should contain 11 scenes and 52 words. The `ecm` method should have 74 personal rows and 104 public rows across both EV conditions. New runs identify `with_ecm` in `protocol.json`; older exports can be checked using method records.
 
-After copying the files, run `python scripts/summarize_exposure.py`, add its printed table to Results, and update the pending status here. Existing neural outputs can be reused when they match the images, EV settings, and checkpoint. No new training is required.
+Files can be uploaded unchanged before reviewing result completeness. Once both exports contain the final evaluation records, run `python scripts/summarize_exposure.py`, add its printed table to Results, and update the pending status here. Existing neural outputs can be reused when they match the images, EV settings, and checkpoint. No new training is required.
 
 ### Upload directly from Drive using Colab
 
-Mount Drive in Colab, install GitHub CLI, and authenticate with `gh auth login --hostname github.com --git-protocol https --web`, followed by `gh auth setup-git --hostname github.com`. Clone this repository into a fresh Colab directory and run:
+Mount Drive in Colab, install GitHub CLI, and authenticate with `GH_PROMPT_DISABLED=1 gh auth login --hostname github.com --git-protocol https --web`, followed by `gh auth setup-git --hostname github.com`. The environment setting skips terminal questions while retaining browser authorization. Clone this repository into a fresh Colab directory and run:
 
 ```bash
 python scripts/upload_exposure_results.py --project /content/drive/MyDrive/ECE253 --push
 ```
 
-The helper validates complete ECM records before copying the 16 named files, generates the pooled summary CSV, and commits only the two result directories and summary. It does not copy `ecm_out` folders or change annotations. Missing/incomplete exports stop the upload before any commit. Public ECM outputs may be in `exposure_results/ecm_out_4EV`; if the CSV lacks ECM records, rerun the final public exposure evaluation using that folder before uploading.
+By default, the helper copies the 16 named files unchanged and commits only the two result directories. It does not inspect ECM evaluation records, regenerate results, copy `ecm_out` folders, or change annotations. Only missing physical files stop the upload. Uploading existing files does not require rerunning ECM or OCR. Add `--summarize` only when you also want strict evaluation-record validation and a pooled summary CSV; incomplete evaluation records then stop that optional operation. The CSV may lack ECM scores even when inference code and restored images already exist; these are separate artifacts.
 
 ## Limitations
 
