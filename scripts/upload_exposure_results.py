@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 
 from summarize_exposure import build_summary
+from refresh_exposure_readme import refresh_readme
 
 
 FILES = (
@@ -62,7 +63,11 @@ def main():
                         help='Commit the result files and push to origin/main.')
     parser.add_argument('--summarize', action='store_true',
                         help='Also validate complete evaluation records and generate the pooled summary.')
+    parser.add_argument('--refresh-readme', action='store_true',
+                        help='Also update README score tables; requires --summarize.')
     args = parser.parse_args()
+    if args.refresh_readme and not args.summarize:
+        parser.error('--refresh-readme requires --summarize')
     repository = Path(__file__).resolve().parents[1]
 
     def git(*arguments, capture=False):
@@ -84,6 +89,9 @@ def main():
 
     try:
         paths = prepare_exports(args.project, repository, summarize=args.summarize)
+        if args.refresh_readme:
+            refresh_readme(repository)
+            paths.append('README.md')
     except (ValueError, KeyError) as error:
         raise SystemExit(f'[error] {error}') from error
 

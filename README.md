@@ -200,6 +200,24 @@ python scripts/upload_exposure_results.py --project /content/drive/MyDrive/ECE25
 
 By default, the helper copies the 16 named files unchanged and commits only the two result directories. It does not inspect ECM evaluation records, regenerate results, copy `ecm_out` folders, or change annotations. Only missing physical files stop the upload. Uploading existing files does not require rerunning ECM or OCR. Add `--summarize` only when you also want strict evaluation-record validation and a pooled summary CSV; incomplete evaluation records then stop that optional operation. The CSV may lack ECM scores even when inference code and restored images already exist; these are separate artifacts.
 
+### Complete public ECM scoring from existing images
+
+When the saved public ECM images correspond to the -4/+4 EV run, add only their missing OCR scores:
+
+```bash
+python scripts/score_cached_ecm.py --data /content/drive/MyDrive/ECE253/dataset --out /content/drive/MyDrive/ECE253/exposure_results --ecm /content/drive/MyDrive/ECE253/exposure_results/ecm_out_4EV --workers 2
+```
+
+This reads 22 saved images and recognizes 104 word crops. It does not load model weights, rerun restoration, select parameters, or measure runtime. It keeps the original CSV bytes as a prefix and appends ECM records using the existing reference-row transcriptions. Annotation files, previous predictions, runtime files, and example figures stay unchanged. It updates the public score summary and protocol, and saves the previous three files in a Drive backup folder. The installed Tesseract version must match the recorded experiment version. Repeating the operation reuses complete ECM records without duplicate rows or repeated OCR.
+
+Then synchronize the completed records, pooled CSV, and README tables:
+
+```bash
+python scripts/upload_exposure_results.py --project /content/drive/MyDrive/ECE253 --summarize --refresh-readme --push
+```
+
+The `--refresh-readme` option requires `--summarize`; it replaces N/A values only after complete word records are available for both data sources.
+
 ## Limitations
 
 The dataset is small and degradations are synthetic. Wiener receives the ground-truth PSF, unlike MPRNet. Exposure selection and reporting share scenes; combined evaluation is not strictly independent. Possible overlap of public scenes with pretraining data is not ruled out. Runtime scopes and hardware differ across experiments. Fine-grained combined ablations were not completed. Negative restoration results remain part of the analysis.
