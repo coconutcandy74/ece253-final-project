@@ -10,6 +10,7 @@ Reference (no degradation): word acc 98.1%, CER 0.3%
 | CLAHE (clip 2, 8x8 tiles) | 96.2 / 0.7 / -1.9 | 78.8 / 10.4 / +5.8 |
 | Fixed-strength blend (a = 1) | 96.2 / 0.7 / -1.9 | 78.8 / 10.4 / +5.8 |
 | Brightness-adaptive CLAHE (a = 1, sigma = 3) | 96.2 / 0.7 / -1.9 | 76.9 / 10.7 / +3.8 |
+| Pretrained ECM | 96.2 / 0.7 / -1.9 | 71.2 / 15.7 / -1.9 |
 
 ## Image quality (secondary) — PSNR (dB) / SSIM vs reference, full image
 
@@ -19,6 +20,7 @@ Reference (no degradation): word acc 98.1%, CER 0.3%
 | CLAHE (clip 2, 8x8 tiles) | 10.4 / 0.557 | 7.2 / 0.474 |
 | Fixed-strength blend (a = 1) | 10.4 / 0.557 | 7.2 / 0.474 |
 | Brightness-adaptive CLAHE (a = 1, sigma = 3) | 10.2 / 0.539 | 6.7 / 0.481 |
+| Pretrained ECM | 20.5 / 0.776 | 15.6 / 0.641 |
 
 ## Development sweeps (scene-avg word acc %, mean over exposure conditions; selection metric)
 
@@ -46,6 +48,7 @@ Per-condition breakdown of the selected methods (scene-avg word acc %):
 | CLAHE (clip 2, 8x8 tiles) | 96.4 | 82.2 |
 | Fixed-strength blend (a = 1) | 96.4 | 82.2 |
 | Brightness-adaptive CLAHE (a = 1, sigma = 3) | 96.4 | 79.9 |
+| Pretrained ECM | 96.4 | 75.0 |
 
 Exposure is simulated: sRGB -> linear, gain 2^EV, clip to [0,1], -> sRGB.
 The brightness-adaptive modification targets underexposure; overexposure is a stress test.

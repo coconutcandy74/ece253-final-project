@@ -1,30 +1,40 @@
 {
- "tesseract_config": "--oem 1 --psm 8 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
- "max_dim": 1024,
- "conditions": {
-  "under": "Underexposed (-4 EV)",
-  "over": "Overexposed (+4 EV)"
- },
- "gains": {
-  "under": 0.0625,
-  "over": 16.0
- },
- "selected": {
-  "clahe": {
-   "clip": 2.0,
-   "tiles": 8
+  "tesseract_config": "--oem 1 --psm 8 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+  "max_dim": 1024,
+  "conditions": {
+    "under": "Underexposed (-4 EV)",
+    "over": "Overexposed (+4 EV)"
   },
-  "fixed_blend": {
-   "a": 1.0
+  "gains": {
+    "under": 0.0625,
+    "over": 16.0
   },
-  "adaptive": {
-   "a": 1.0,
-   "sigma": 3
+  "selected": {
+    "clahe": {
+      "clip": 2.0,
+      "tiles": 8
+    },
+    "fixed_blend": {
+      "a": 1.0
+    },
+    "adaptive": {
+      "a": 1.0,
+      "sigma": 3
+    }
+  },
+  "crop": {
+    "margin": 0.15,
+    "height": 64,
+    "pad": 12
+  },
+  "evaluation_stage": "with_ecm",
+  "n_scenes": 11,
+  "n_words": 52,
+  "ecm_scoring": {
+    "image_folder": "/content/drive/MyDrive/ECE253/exposure_results/ecm_out_4EV",
+    "tesseract_version": "5.5.1",
+    "source": "Saved ECM images; no model inference",
+    "gt_source": "Archived reference rows in word_results.csv",
+    "example_figures": "Existing figures retained unchanged"
   }
- },
- "crop": {
-  "margin": 0.15,
-  "height": 64,
-  "pad": 12
- }
 }
