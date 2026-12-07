@@ -28,17 +28,39 @@ The implemented exploratory protocol differs from the proposal/update plan in sc
 
 ## Results
 
-### Exposure only — final exports pending
+### Exposure only
 
-The archived [public exposure summary](results/exposure/summary.md) and `word_results.csv` contain the traditional-only stage, without ECM evaluation records. The personal export has not yet been added. The previous pooled table has been removed because a complete, consistent set of supporting exports is not yet archived.
+Each cell is **word accuracy (%) / CER (%)**, recomputed from the archived word-level predictions. Public results use 52 words; personal results use 37 words. [Public summary](results/exposure/summary.md), [personal summary](results/exposure_personal/summary.md), and [score counts](results/exposure_summary.csv) provide the supporting records.
 
-After downloading the final files listed below, run:
+| Method | Public -4 EV | Public +4 EV | Personal -4 EV | Personal +4 EV |
+|---|---:|---:|---:|---:|
+| Untreated | 98.1 / 0.3 | 73.1 / 11.0 | 97.3 / 0.9 | 45.9 / 35.2 |
+| CLAHE | 96.2 / 0.7 | 78.8 / 10.4 | 97.3 / 0.5 | 48.6 / 34.3 |
+| Fixed blend | 96.2 / 0.7 | 78.8 / 10.4 | 97.3 / 0.5 | 48.6 / 34.3 |
+| Adaptive CLAHE | 96.2 / 0.7 | 76.9 / 10.7 | 97.3 / 0.5 | 48.6 / 32.9 |
+| ECM | N/A | N/A | 97.3 / 0.5 | 48.6 / 37.0 |
+
+All 16 exposure files are archived. The public export contains no `ecm` accuracy rows, so its ECM scores are **N/A (not archived), not zero**. Personal ECM has 37 matched words per EV condition. ECM timing records are available for both sources; timing measurements do not replace missing accuracy records.
+
+Pooled results below use all 89 words and 515 reference characters for each available method, retaining the separately selected public/personal settings. A pooled ECM score is omitted because the public predictions are absent.
+
+| Method | -4 EV: accuracy / CER | +4 EV: accuracy / CER |
+|---|---:|---:|
+| Untreated | 97.8 / 0.6 | 61.8 / 21.2 |
+| CLAHE | 96.6 / 0.6 | 66.3 / 20.4 |
+| Fixed blend | 96.6 / 0.6 | 66.3 / 20.4 |
+| Adaptive CLAHE | 96.6 / 0.6 | 65.2 / 20.0 |
+| ECM | N/A | N/A |
+
+At +4 EV, pooled accuracy rises from 61.8% untreated to 66.3% with CLAHE or fixed blending, and 65.2% with adaptive CLAHE. At -4 EV, these restorations slightly reduce accuracy. On personal images, ECM raises +4 EV accuracy from 45.9% to 48.6%, while CER increases from 35.2% to 37.0%. These results support analyzing both recognition metrics instead of assuming that restoration helps.
+
+Reproduce the available-record summary without rerunning restoration or OCR:
 
 ```bash
-python scripts/summarize_exposure.py
+python scripts/summarize_exposure.py --allow-missing-ecm
 ```
 
-This validates both EV conditions, selected methods, matching word sets, OCR settings, and the 52/37-word counts. It writes `results/exposure_summary.csv` and prints the pooled 89-word README table. It does not modify annotations or predictions. Separate selected parameters for public and personal data are retained.
+The flag permits entirely absent ECM groups and reports them as N/A. It still rejects incomplete present groups, mismatched word sets, or inconsistent OCR settings. Without the flag, the script requires complete ECM records from both sources. It never changes annotations or predictions.
 
 ### Motion blur only
 
@@ -72,7 +94,7 @@ Deblurring improves severe-blur OCR. For the learned pair, deblurring first perf
 
 ## Runtime
 
-Runtime is retained with each measurement scope stated. Times are milliseconds per image unless noted otherwise. The existing public timing archive is separate from the incomplete public accuracy export; replace timing files too if the final settings differ.
+Runtime is retained with each measurement scope stated. Times are milliseconds per image unless noted otherwise. Both exposure timing exports are archived; their gain, image-scaling, and selected-parameter records match their respective exposure protocols. Accuracy-record coverage is reported separately above.
 
 ### Archived public exposure benchmark
 
@@ -88,7 +110,20 @@ The [runtime summary](results/exposure/runtime_summary.csv) and [runtime informa
 
 Restoration uses one warm-up and three measurements per image. ECM includes preprocessing, device transfers, and postprocessing, with CUDA synchronization when applicable. OCR is one measured serial pass including cropping, resizing, and Tesseract startup. `total_ms` adds mean restoration time and the OCR pass. Model loading, file I/O, exposure simulation, tuning, and quality metrics are excluded. OCR latency varies with image content and is not evidence that a restoration algorithm itself is faster.
 
-Both exposure notebooks share [measure_exposure_runtime.py](scripts/measure_exposure_runtime.py). The personal timing export is pending; its values are not inferred from the public run.
+### Personal exposure benchmark
+
+The [personal runtime summary](results/exposure_personal/runtime_summary.csv), [per-image measurements](results/exposure_personal/runtime_details.csv), and [runtime information](results/exposure_personal/runtime_info.txt) record 10 scenes and 37 words. This run also used an Intel Xeon CPU with 2 available CPUs; ECM ran on **CPU**. The measurement protocol is the same as the public exposure benchmark.
+
+| Method | Restoration, -4 EV | Restoration, +4 EV | Restoration + OCR, -4 EV | Restoration + OCR, +4 EV |
+|---|---:|---:|---:|---:|
+| Untreated | 0.0 | 0.0 | 687.1 | 565.9 |
+| CLAHE | 20.9 | 21.5 | 641.4 | 594.0 |
+| Fixed blend | 35.1 | 33.5 | 728.7 | 579.0 |
+| Adaptive CLAHE | 53.3 | 47.7 | 701.6 | 557.8 |
+| ECM | 24837.1 | 24488.4 | 25515.2 | 25121.9 |
+
+Both exposure notebooks share [measure_exposure_runtime.py](scripts/measure_exposure_runtime.py). Each dataset has its own timing files; personal values are measured directly rather than inferred from the public run.
+
 
 ### Motion-blur and combined runtime
 
@@ -131,18 +166,29 @@ MyDrive/ECE253/
 
 Images and annotations pair by name, such as `151.jpg` and `gt_151.txt`. Annotation lines contain `x1 y1 x2 y2 "word"`. Existing annotations are preserved and evaluation is case-sensitive. Missing, unreadable, or incorrectly sized ECM outputs stop the final exposure stage rather than producing partial scores or being silently resized.
 
-## Pending exposure files to download from Drive
+## Archived exposure result files
 
-For `MyDrive/ECE253`, copy the following files. Use Section 8 final exports and their figures, not Section 5 preliminary outputs. Section 10 adds runtime files.
+Both source folders contain all eight expected files:
 
-| Drive source | Repository destination | Files needed |
-|---|---|---|
-| `ECE253/exposure_results/` | `results/exposure/` | Replace `word_results.csv`, `summary.md`, `protocol.json`, `example_grid.png`, and `example_full.png` with final versions including ECM. |
-| `ECE253/personal_exposure_results/` | `results/exposure_personal/` (create when adding exports) | Add `word_results.csv`, `summary.md`, `protocol.json`, `example_grid.png`, `example_full.png`, `runtime_details.csv`, `runtime_summary.csv`, and `runtime_info.txt`. |
+```text
+word_results.csv
+summary.md
+protocol.json
+example_grid.png
+example_full.png
+runtime_details.csv
+runtime_summary.csv
+runtime_info.txt
+```
 
-The public `runtime_details.csv`, `runtime_summary.csv`, and `runtime_info.txt` already exist. Replace them together if regenerated or if settings differ from the final accuracy export. Personal exports should contain 10 scenes and 37 words; public exports should contain 11 scenes and 52 words. The `ecm` method should have 74 personal rows and 104 public rows across both EV conditions. New runs identify `with_ecm` in `protocol.json`; older exports can be checked using method records.
+| Drive source | Repository archive | Word-level CSV rows | Runtime detail rows | ECM accuracy rows (-4 / +4 EV) |
+|---|---|---:|---:|---:|
+| `ECE253/exposure_results/` | [results/exposure/](results/exposure/) | 1716 | 110 | 0 / 0 (not archived) |
+| `ECE253/personal_exposure_results/` | [results/exposure_personal/](results/exposure_personal/) | 1295 | 100 | 37 / 37 |
 
-Files can be uploaded unchanged before reviewing result completeness. Once both exports contain the final evaluation records, run `python scripts/summarize_exposure.py`, add its printed table to Results, and update the pending status here. Existing neural outputs can be reused when they match the images, EV settings, and checkpoint. No new training is required.
+The word-level CSVs include the parameter sweeps as well as selected configurations; their row totals are not counts of independent words. The personal ECM export covers 74 word-condition records. Each runtime summary has 10 rows: five methods across two EV conditions. The [derived exposure summary](results/exposure_summary.csv) contains 26 available method/source/condition groups; it does not invent public or pooled ECM scores.
+
+File presence, PNG readability, duplicate word keys, eligible-word/character counts, runtime parameter consistency, and runtime aggregation were checked against these archives. Existing annotations and raw result files are preserved. Restored-image caches under `ecm_out`/`ecm_out_4EV` are not part of the required eight-file exports.
 
 ### Upload directly from Drive using Colab
 
@@ -164,8 +210,9 @@ The dataset is small and degradations are synthetic. Wiener receives the ground-
 - `personal_dataset/`: 10 self-captured reference images and annotations.
 - `notebooks/`: three named experiment notebooks, with execution outputs removed.
 - `scripts/`: restoration/evaluation code, shared exposure timing, and export validation/aggregation.
-- `results/exposure/`: current public export and CPU timing; final accuracy export including ECM is pending.
-- `results/exposure_personal/`: planned destination for missing personal exports; not populated yet.
+- `results/exposure/`: all eight public exposure files, containing traditional-method accuracy and five-method CPU timing; public ECM accuracy records are not archived.
+- `results/exposure_personal/`: all eight personal exposure files, including ECM accuracy, examples, protocols, and CPU timing.
+- `results/exposure_summary.csv`: per-source and pooled recognition counts computed from available archived predictions.
 - `results/motion_blur/`: motion deblurring tables, protocols, runtime, and examples.
 - `results/combined_artifacts/`: combined restoration tables, protocols, runtime, and figures.
 - `docs/`: the revised proposal, retained as the planning document.

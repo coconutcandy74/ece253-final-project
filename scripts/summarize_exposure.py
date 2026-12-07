@@ -18,7 +18,7 @@ def edit_distance(a, b):
     return previous[-1]
 
 
-def load_export(folder, group, expected_scenes, expected_words):
+def load_export(folder, group, expected_scenes, expected_words, allow_missing_ecm=False):
     for filename in ('protocol.json', 'word_results.csv'):
         if not (folder / filename).is_file():
             raise ValueError(f'{group}: missing {folder / filename}. Download the final Drive export.')
@@ -47,6 +47,8 @@ def load_export(folder, group, expected_scenes, expected_words):
     for condition in ('under', 'over'):
         for name, method in methods.items():
             subset = [r for r in rows if r['condition'] == condition and r['method'] == method]
+            if allow_missing_ecm and method == 'ecm' and not subset:
+                continue
             actual = {key(r): r['gt'] for r in subset}
             if len(subset) != expected_words or actual != labels:
                 raise ValueError(f'{group}: incomplete or inconsistent {condition}/{method}; '
@@ -66,17 +68,25 @@ def summarize(group, condition, method, rows, scenes):
                 CER=100 * edits / characters)
 
 
-def build_summary(public, personal):
-    public_protocol, public_groups = load_export(public, 'ICDAR', 11, 52)
-    personal_protocol, personal_groups = load_export(personal, 'Personal', 10, 37)
+def build_summary(public, personal, allow_missing_ecm=False):
+    public_protocol, public_groups = load_export(public, 'ICDAR', 11, 52, allow_missing_ecm)
+    personal_protocol, personal_groups = load_export(personal, 'Personal', 10, 37, allow_missing_ecm)
     for setting in ('tesseract_config', 'max_dim', 'crop'):
         if public_protocol[setting] != personal_protocol[setting]:
             raise ValueError(f'Public and personal exports differ in {setting}.')
     output = []
-    for (condition, method), public_rows in public_groups.items():
-        personal_rows = personal_groups[condition, method]
-        for group, rows, scenes in [('ICDAR', public_rows, 11), ('Personal', personal_rows, 10),
-                                    ('All', public_rows + personal_rows, 21)]:
+    keys = dict.fromkeys([*public_groups, *personal_groups])
+    for condition, method in keys:
+        public_rows = public_groups.get((condition, method))
+        personal_rows = personal_groups.get((condition, method))
+        available = []
+        if public_rows is not None:
+            available.append(('ICDAR', public_rows, 11))
+        if personal_rows is not None:
+            available.append(('Personal', personal_rows, 10))
+        if public_rows is not None and personal_rows is not None:
+            available.append(('All', public_rows + personal_rows, 21))
+        for group, rows, scenes in available:
             record = summarize(group, condition, method, rows, scenes)
             expected_characters = {'ICDAR': 299, 'Personal': 216, 'All': 515}[group]
             if record['characters'] != expected_characters:
@@ -95,14 +105,17 @@ def main():
     parser.add_argument('--public', type=Path, default=root / 'results/exposure')
     parser.add_argument('--personal', type=Path, default=root / 'results/exposure_personal')
     parser.add_argument('--out', type=Path, default=root / 'results/exposure_summary.csv')
+    parser.add_argument('--allow-missing-ecm', action='store_true',
+                        help='Report available records without inventing missing ECM scores. '
+                             'Pooled ECM scores require complete records from both sources.')
     args = parser.parse_args()
     try:
-        records = build_summary(args.public, args.personal)
+        records = build_summary(args.public, args.personal, allow_missing_ecm=args.allow_missing_ecm)
     except (ValueError, KeyError) as error:
         raise SystemExit(f'[error] {error}') from error
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open('w', newline='', encoding='utf-8') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(records)
     print(f'Saved {args.out}')
@@ -111,7 +124,9 @@ def main():
     print('|---|---:|---:|')
     lookup = {(r['condition'], r['method']): r['word_accuracy'] for r in records if r['group'] == 'All'}
     for method in ('Untreated', 'CLAHE', 'Fixed blend', 'Adaptive CLAHE', 'ECM'):
-        print(f"| {method} | {lookup['under', method]:.1f} | {lookup['over', method]:.1f} |")
+        values = [f'{lookup[condition, method]:.1f}' if (condition, method) in lookup else 'N/A'
+                  for condition in ('under', 'over')]
+        print(f"| {method} | {values[0]} | {values[1]} |")
 
 
 if __name__ == '__main__':
