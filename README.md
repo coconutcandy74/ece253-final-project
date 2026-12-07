@@ -5,33 +5,45 @@
 Zhuoting Yang and Linglin Shuai
 
 ## Overview
-We evaluate whether restoring degraded images improves downstream scene text recognition. The pipeline restores full images, extracts identical annotated word crops, and evaluates them using a fixed Tesseract 5 OCR configuration.
+
+We evaluate whether restoring degraded images improves downstream scene text recognition. Full images are restored before identical annotated word crops are evaluated with fixed Tesseract 5. Restoration models use pretrained checkpoints without training or fine-tuning.
 
 ## Dataset and protocol
-- 21 scenes: 11 ICDAR 2013 images (52 eligible words) and 10 personally collected images (37 words).
-- 89 eligible words, 515 characters; 16 development scenes and 5 evaluation scenes.
-- Synthetic exposure: -4/+4 EV, with linear-light scaling and clipping.
-- Linear motion blur: 5, 9 and 15 pixels; deterministic seed 253.
-- Metrics: exact case-sensitive word accuracy, CER, PSNR, SSIM, runtime.
+
+- 21 reference scenes: 11 ICDAR scenes (52 eligible words) and 10 personally collected scenes (37 eligible words); 89 eligible words and 515 reference characters in total.
+- Images are downscaled, if needed, to a maximum dimension of 1024 pixels. Eligible words contain English letters and digits, with a minimum height of 10 pixels after resizing.
+- Synthetic exposure on both data sources: sRGB-to-linear conversion, gains of 2^-4 and 2^4, clipping, and conversion back to sRGB. Personal images are self-captured references, not real bracketed exposure pairs.
+- Linear motion blur: 5, 9, and 15 pixels. Seed 253 and a scene/length hash determine reproducible PSF angles.
+- Motion blur uses 16 development scenes (11 public and 5 personal) and 5 other personal evaluation scenes containing 14 words. See [dataset_split.json](results/motion_blur/dataset_split.json).
+- Exposure settings are selected and reported on the same scenes, separately by data source. Combined experiments reuse the blur partition, but exposure selection has already used those scenes; the combined subset is not a strictly independent test.
+- Primary metrics: case-sensitive exact word accuracy and pooled CER. Secondary metrics: PSNR, SSIM, and runtime. Word accuracy pools correct words; CER pools edits and reference characters. Scene averages are identified separately.
+
+The implemented exploratory protocol differs from the proposal/update plan in scene counts, partition sizes, exposure severity, and synthetic exposure for personal images. Results describe these implemented conditions rather than a fully held-out camera-exposure study.
 
 ## Methods
-Exposure: CLAHE, fixed blend, brightness-adaptive CLAHE, and pretrained ECM.
-Motion blur: known-kernel Wiener (K=0.01), reflective padding, padding plus border taper, and pretrained MPRNet.
-Combined: conventional, modified, and deep-learning pairs in both orders, with untreated and single-stage controls.
+
+- Exposure: luminance CLAHE, fixed-strength blending, brightness-adaptive CLAHE, and pretrained ECM.
+- Motion blur: known-kernel Wiener (K=0.01), reflective padding, padding plus border taper, and pretrained MPRNet. Same-K and individually tuned variants are retained in the result files.
+- Combined: conventional, modified, and learned pairs in both orders, with untreated and single-stage controls. Degradations are generated exposure first, then blur. Modified Wiener means padding plus taper.
 
 ## Results
-Word accuracy (%) across all 89 eligible words:
 
-### Exposure only
-| Method | -4 EV | +4 EV |
-|---|---:|---:|
-| Untreated | 96.6 | 60.7 |
-| CLAHE | 95.5 | 65.2 |
-| Fixed blend | 95.5 | 65.2 |
-| Adaptive CLAHE | 95.5 | 64.0 |
-| ECM | 95.5 | 60.7 |
+### Exposure only — final exports pending
+
+The archived [public exposure summary](results/exposure/summary.md) and `word_results.csv` contain the traditional-only stage, without ECM evaluation records. The personal export has not yet been added. The previous pooled table has been removed because a complete, consistent set of supporting exports is not yet archived.
+
+After downloading the final files listed below, run:
+
+```bash
+python scripts/summarize_exposure.py
+```
+
+This validates both EV conditions, selected methods, matching word sets, OCR settings, and the 52/37-word counts. It writes `results/exposure_summary.csv` and prints the pooled 89-word README table. It does not modify annotations or predictions. Separate selected parameters for public and personal data are retained.
 
 ### Motion blur only
+
+Word accuracy (%) across all 89 words. These are descriptive full-dataset results; development and evaluation summaries are also in [final_summary.csv](results/motion_blur/final_summary.csv).
+
 | Method | 5 px | 9 px | 15 px |
 |---|---:|---:|---:|
 | Untreated | 97.75 | 84.27 | 59.55 |
@@ -41,6 +53,9 @@ Word accuracy (%) across all 89 eligible words:
 | MPRNet | 97.75 | 96.63 | 94.38 |
 
 ### Combined artifacts (15 px blur)
+
+Word accuracy (%) across all 89 words. These are descriptive full-dataset results. Complete 5/9/15 px results, CER, and quality metrics are in [combined_summary.csv](results/combined_artifacts/combined_summary.csv).
+
 | Method | -4 EV | +4 EV |
 |---|---:|---:|
 | Untreated | 57.30 | 35.96 |
@@ -53,28 +68,96 @@ Word accuracy (%) across all 89 eligible words:
 | ECM → MPRNet | 76.40 | 46.07 |
 | MPRNet → ECM | 95.51 | 61.80 |
 
-Deblurring substantially improves severe-blur OCR. For the learned pair, deblurring first performs better at 9 and 15 px. Higher image fidelity does not necessarily improve OCR.
+Deblurring improves severe-blur OCR. For the learned pair, deblurring first performs better at 9 and 15 px. Higher image fidelity does not necessarily improve OCR. Proposed modifications are not assumed to outperform every baseline.
+
+## Runtime
+
+Runtime is retained with each measurement scope stated. Times are milliseconds per image unless noted otherwise. The existing public timing archive is separate from the incomplete public accuracy export; replace timing files too if the final settings differ.
+
+### Archived public exposure benchmark
+
+The [runtime summary](results/exposure/runtime_summary.csv) and [runtime information](results/exposure/runtime_info.txt) record 11 public scenes and 52 words on an Intel Xeon CPU with 2 available CPUs. ECM used **CPU**, not CUDA, for this benchmark.
+
+| Method | Restoration, -4 EV | Restoration, +4 EV | Restoration + OCR, -4 EV | Restoration + OCR, +4 EV |
+|---|---:|---:|---:|---:|
+| Untreated | 0.0 | 0.0 | 914.7 | 945.0 |
+| CLAHE | 11.5 | 11.6 | 827.7 | 911.6 |
+| Fixed blend | 15.8 | 17.1 | 794.6 | 865.6 |
+| Adaptive CLAHE | 22.9 | 23.3 | 773.9 | 823.0 |
+| ECM | 13339.6 | 13817.5 | 14210.3 | 14713.6 |
+
+Restoration uses one warm-up and three measurements per image. ECM includes preprocessing, device transfers, and postprocessing, with CUDA synchronization when applicable. OCR is one measured serial pass including cropping, resizing, and Tesseract startup. `total_ms` adds mean restoration time and the OCR pass. Model loading, file I/O, exposure simulation, tuning, and quality metrics are excluded. OCR latency varies with image content and is not evidence that a restoration algorithm itself is faster.
+
+Both exposure notebooks share [measure_exposure_runtime.py](scripts/measure_exposure_runtime.py). The personal timing export is pending; its values are not inferred from the public run.
+
+### Motion-blur and combined runtime
+
+| Record | Device and scope |
+|---|---|
+| Wiener variants in [image_metrics.csv](results/motion_blur/image_metrics.csv) | CPU restoration only, one measurement per output; no OCR or image file I/O. |
+| [mprnet_runtime.csv](results/motion_blur/mprnet_runtime.csv) | CUDA MPRNet batch wall time divided by 21 images; includes startup, model loading, image file I/O, and transfers; excludes OCR. |
+| Traditional methods in [combined_image_metrics.csv](results/combined_artifacts/combined_image_metrics.csv) | CPU restoration only, one measurement per output; no OCR or image file I/O. |
+| [dl_runtime.csv](results/combined_artifacts/dl_runtime.csv) | Learned batch wall time divided by 21 images; includes startup, model loading, image file I/O, and transfers; excludes OCR. Two-stage times add stage means. |
+
+MPRNet batch times are 2776.0, 2984.9, and 3183.6 ms/image for 5, 9, and 15 px blur. Its per-image restoration field in the blur summary is empty because the batch measurement has a different scope. Combined learned manifests assign condition-level batch means to scene rows; subgroup means are not independently measured subgroup timings. The archived blur/combined files do not record a GPU model name.
+
+Batch wall times, CPU processing times, and exposure restoration-plus-OCR times are different measurements. Do not rank them together as a common inference-latency benchmark.
 
 ## Reproduction
-Use Google Colab with a CUDA GPU (Tesla T4 in our experiments), Tesseract 5 and Python dependencies in requirements.txt. The notebooks contain model setup and inference instructions.
 
-1. Clone this repository. The 11 ICDAR scenes and 10 personally collected scenes, with their corresponding word annotations, are included in `dataset/` and `personal_dataset/`. Obtain the pretrained checkpoints separately.
-2. Prepare a Google Drive project directory containing `dataset/`, `personal_dataset/`, `checkpoints/`, and copies of the three notebooks from `notebooks/`. Preserve directory and notebook filename capitalization. Images and ground truth are paired by filename (e.g., `151.jpg` and `gt_151.txt`). Ground-truth lines contain `x1 y1 x2 y2 "word"`.
-3. Set `PROJECT` in each notebook to the same Google Drive project folder. Preserve the exposure notebook filenames because the main notebook extracts exposure code from them.
-4. Run the two exposure notebooks for exposure-only experiments, and ECE253_restoration_final.ipynb in order for blur and combined experiments. The standalone scripts are extracted from notebook code cells.
-5. For pretrained weights and upstream dependencies, consult [MPRNet](https://github.com/swz30/MPRNet) and [ExposureCorrection](https://github.com/yamand16/ExposureCorrection). Required checkpoint names: model_deblurring.pth and 100_net_G.pth.
+Use Google Colab. Exposure supports CPU or CUDA; MPRNet and combined learned pipelines require CUDA. A GPU is recommended for ECM. Tesseract 5 and English language data are required.
+
+1. Clone or download this repository and copy its contents to a Drive project folder, for example `MyDrive/ECE253`. Keep `scripts/`, `requirements.txt`, both datasets, and notebooks together as shown below. Obtain model weights separately.
+2. Open a notebook in Colab and set `PROJECT` in Section 1. All three use `/content/drive/MyDrive/ECE253` as the example. Section 3 installs `requirements.txt`, Tesseract 5, and English language data and prints detected software versions and CUDA availability. Dependencies are not fully pinned; the public timing file records the versions used for that archived benchmark.
+3. Run [ECE253_exposure_public.ipynb](notebooks/ECE253_exposure_public.ipynb) and [ECE253_exposure_personal.ipynb](notebooks/ECE253_exposure_personal.ipynb) from top to bottom. Section 5 writes traditional-only tables into `OUT/preliminary`, preserving any final tables. Section 7 runs ECM; Section 8 writes final tables including ECM directly into `OUT`; Section 10 measures runtime. Export files after the final sections complete.
+4. Run [ECE253_restoration.ipynb](notebooks/ECE253_restoration.ipynb) for blur and combined artifacts. Scripts are copied from `PROJECT/scripts/` to `/content`; code is not extracted from another notebook. Exposure notebooks no longer need to be copied to the project root or kept at a particular filename. Combined exposure parameters stay frozen at their recorded values.
+5. Checkpoint setup downloads missing weights and preserves shared Drive copies under `PROJECT/checkpoints/`. Expected names: `model_deblurring.pth` and `100_net_G.pth`. Sources: [MPRNet](https://github.com/swz30/MPRNet), its [checkpoint mirror](https://huggingface.co/deepinv/MPRNet), and [ExposureCorrection](https://github.com/yamand16/ExposureCorrection).
+6. Live notebook outputs go to `PROJECT/exposure_results/`, `PROJECT/personal_exposure_results/`, `PROJECT/blur_results_final/`, and `PROJECT/combined_results_final/`. Selected exports are archived under repository `results/`; these are different locations.
+
+```text
+MyDrive/ECE253/
+├── dataset/
+├── personal_dataset/
+├── scripts/
+├── requirements.txt
+├── notebooks/
+│   ├── ECE253_exposure_public.ipynb
+│   ├── ECE253_exposure_personal.ipynb
+│   └── ECE253_restoration.ipynb
+└── checkpoints/
+    ├── 100_net_G.pth
+    └── model_deblurring.pth
+```
+
+Images and annotations pair by name, such as `151.jpg` and `gt_151.txt`. Annotation lines contain `x1 y1 x2 y2 "word"`. Existing annotations are preserved and evaluation is case-sensitive. Missing, unreadable, or incorrectly sized ECM outputs stop the final exposure stage rather than producing partial scores or being silently resized.
+
+## Pending exposure files to download from Drive
+
+For `MyDrive/ECE253`, copy the following files. Use Section 8 final exports and their figures, not Section 5 preliminary outputs. Section 10 adds runtime files.
+
+| Drive source | Repository destination | Files needed |
+|---|---|---|
+| `ECE253/exposure_results/` | `results/exposure/` | Replace `word_results.csv`, `summary.md`, `protocol.json`, `example_grid.png`, and `example_full.png` with final versions including ECM. |
+| `ECE253/personal_exposure_results/` | `results/exposure_personal/` (create when adding exports) | Add `word_results.csv`, `summary.md`, `protocol.json`, `example_grid.png`, `example_full.png`, `runtime_details.csv`, `runtime_summary.csv`, and `runtime_info.txt`. |
+
+The public `runtime_details.csv`, `runtime_summary.csv`, and `runtime_info.txt` already exist. Replace them together if regenerated or if settings differ from the final accuracy export. Personal exports should contain 10 scenes and 37 words; public exports should contain 11 scenes and 52 words. The `ecm` method should have 74 personal rows and 104 public rows across both EV conditions. New runs identify `with_ecm` in `protocol.json`; older exports can be checked using method records.
+
+After copying the files, run `python scripts/summarize_exposure.py`, add its printed table to Results, and update the pending status here. Existing neural outputs can be reused when they match the images, EV settings, and checkpoint. No new training is required.
 
 ## Limitations
-The dataset is small and degradations are synthetic. Wiener receives the ground-truth PSF, unlike MPRNet. Exposure settings were selected on scenes also used for reporting; the five-scene subset is not strictly independent for combined evaluation. Deep-model runtime includes startup and I/O, while traditional timing measures processing. Fine-grained combined ablations were not completed.
+
+The dataset is small and degradations are synthetic. Wiener receives the ground-truth PSF, unlike MPRNet. Exposure selection and reporting share scenes; combined evaluation is not strictly independent. Possible overlap of public scenes with pretraining data is not ruled out. Runtime scopes and hardware differ across experiments. Fine-grained combined ablations were not completed. Negative restoration results remain part of the analysis.
 
 ## Repository contents
-- `dataset/`: 11 ICDAR 2013 reference images and 11 ground-truth annotation files.
-- `personal_dataset/`: 10 personally collected reference images and 10 ground-truth annotation files.
-- notebooks/: final experiment notebooks (execution outputs and personal execution metadata removed).
-- scripts/: reusable restoration and evaluation code.
-- `results/exposure/`: ICDAR exposure pilot summary, OCR records, runtime tables, protocol and example figures. The separately exported personal exposure results are not included; use the personal exposure notebook to regenerate them.
-- `results/motion_blur/`: motion deblurring evaluation tables, protocols and qualitative examples.
-- `results/combined_artifacts/`: combined restoration evaluation tables, protocols and available figures.
-- docs/: revised project proposal.
 
-Slides, obsolete pilot notebooks, third-party weights and bulk derived images are excluded. The included reference images and annotations remain subject to applicable original dataset terms; inclusion does not grant a new license. Obtain pretrained weights from their respective upstream projects.
+- `dataset/`: 11 ICDAR reference images and annotations.
+- `personal_dataset/`: 10 self-captured reference images and annotations.
+- `notebooks/`: three named experiment notebooks, with execution outputs removed.
+- `scripts/`: restoration/evaluation code, shared exposure timing, and export validation/aggregation.
+- `results/exposure/`: current public export and CPU timing; final accuracy export including ECM is pending.
+- `results/exposure_personal/`: planned destination for missing personal exports; not populated yet.
+- `results/motion_blur/`: motion deblurring tables, protocols, runtime, and examples.
+- `results/combined_artifacts/`: combined restoration tables, protocols, runtime, and figures.
+- `docs/`: the revised proposal, retained as the planning document.
+
+Slides, third-party weights, and bulk derived images are excluded. Included reference images and annotations remain subject to original dataset terms; inclusion does not grant a new license. Obtain pretrained weights from their upstream projects.

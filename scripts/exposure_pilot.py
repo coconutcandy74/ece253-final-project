@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ECE 253 — exposure half: simulated under/overexposure (sRGB -> linear, gain 2^-2 / 2^+2, clip, -> sRGB)
+ECE 253 — exposure half: simulated under/overexposure (sRGB -> linear, gain 2^EV, clip, -> sRGB)
 -> CLAHE / fixed-strength blend / brightness-adaptive CLAHE (/ optional pretrained ECM outputs)
 -> frozen Tesseract word recognition. Same scene loader, crop rule and OCR settings as blur_pilot.py.
 
@@ -8,9 +8,9 @@ Inputs: a folder with reference images and ICDAR-style ground truth
   dataset/image_151.jpg   dataset/gt_151.txt        (gt lines: x1 y1 x2 y2 "word"  or  x1, y1, x2, y2, "word")
 
 Usage
-  python exposure_pilot.py --data Dataset --out exposure_results --export-inputs ecm_in
+  python exposure_pilot.py --data Dataset --out exposure_results --ev -4 4 --export-inputs ecm_in
   #   ... run ECM on ecm_in/under and ecm_in/over -> ecm_out/under/<scene>.png, ecm_out/over/<scene>.png
-  python exposure_pilot.py --data Dataset --out exposure_results --ecm ecm_out
+  python exposure_pilot.py --data Dataset --out exposure_results --ev -4 4 --ecm ecm_out
 """
 import argparse, csv, glob, itertools, json, math, os, re
 from collections import defaultdict
@@ -21,7 +21,7 @@ import numpy as np
 
 # ------------------------------------------------------------------ frozen protocol (shared with blur_pilot.py)
 MAX_DIM = 1024
-DEFAULT_EV = (-2.0, 2.0)          # proposal: gains 2^-2 and 2^+2
+DEFAULT_EV = (-4.0, 4.0)          # final synthetic stress-test levels
 CLAHE_CLIPS = (1.0, 2.0, 3.0)
 CLAHE_TILES = (4, 8)
 BLEND_A = (0.5, 0.75, 1.0)
@@ -190,6 +190,21 @@ def psnr_ssim(ref, img):
     return psnr, structural_similarity(ref, img, channel_axis=2, data_range=255)
 
 
+def load_ecm_output(folder, condition, scene, expected_shape):
+    """Require an aligned ECM output for every evaluated image."""
+    path = next((os.path.join(folder, condition, scene + ext) for ext in IMG_EXT
+                 if os.path.isfile(os.path.join(folder, condition, scene + ext))), None)
+    if path is None:
+        raise SystemExit(f"[error] missing ECM output: {condition}/{scene}. Run Section 7 first.")
+    image = cv2.imread(path)
+    if image is None:
+        raise SystemExit(f"[error] unreadable ECM output: {path}")
+    if image.shape != expected_shape:
+        raise SystemExit(f"[error] ECM size mismatch: {path}: {image.shape} != {expected_shape}. "
+                         "Regenerate the output in native mode; do not resize it for evaluation.")
+    return image
+
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -198,7 +213,7 @@ def main():
     ap.add_argument("--min-height", type=float, default=10)
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--ev", type=float, nargs="+", default=list(DEFAULT_EV),
-                    help="exposure levels in EV (default: -2 2, as in the proposal)")
+                    help="exposure levels in EV (default: -4 4, final stress-test protocol)")
     ap.add_argument("--export-inputs", help="save degraded inputs as <dir>/<condition>/<scene>.png for ECM")
     ap.add_argument("--ecm", help="dir of ECM outputs laid out as <dir>/<condition>/<scene>.png")
     a = ap.parse_args()
@@ -233,14 +248,7 @@ def main():
             for clip, t in itertools.product(CLAHE_CLIPS, CLAHE_TILES):
                 outs[n, c, f"clahe_c{clip:g}_t{t}"] = clahe(x, clip, t)
             if a.ecm:
-                p = next((os.path.join(a.ecm, c, n + e) for e in IMG_EXT
-                          if os.path.exists(os.path.join(a.ecm, c, n + e))), None)
-                if p:
-                    im = cv2.imread(p)
-                    outs[n, c, "ecm"] = cv2.resize(im, (x.shape[1], x.shape[0]), interpolation=cv2.INTER_CUBIC) \
-                        if im.shape[:2] != x.shape[:2] else im
-                else:
-                    print(f"[warn] ECM output missing: {c}/{n}")
+                outs[n, c, "ecm"] = load_ecm_output(a.ecm, c, n, x.shape)
 
     rows, crops = run_ocr(outs, byname, a.workers)
     idx = index(rows)
@@ -352,7 +360,9 @@ def write_outputs(a, scenes, outs, crops, rows, idx, methods, sel_key, selected)
     with open(os.path.join(a.out, "word_results.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["scene", "condition", "method", "word_idx", "gt", "pred"])
         w.writeheader(); w.writerows(rows)
-    json.dump(dict(tesseract_config=TESS_CONFIG, max_dim=MAX_DIM, conditions=COND_LABEL, gains=EXPOSURE_GAINS, selected=selected,
+    json.dump(dict(evaluation_stage="with_ecm" if a.ecm else "traditional_only",
+                   n_scenes=len(scenes), n_words=nw, min_height=a.min_height,
+                   tesseract_config=TESS_CONFIG, max_dim=MAX_DIM, conditions=COND_LABEL, gains=EXPOSURE_GAINS, selected=selected,
                    crop=dict(margin=CROP_MARGIN, height=CROP_HEIGHT, pad=CROP_PAD)),
               open(os.path.join(a.out, "protocol.json"), "w"), indent=1)
     figures(a.out, scenes, outs, crops, idx, methods)

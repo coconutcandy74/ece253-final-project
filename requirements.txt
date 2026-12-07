@@ -1,3 +1,6 @@
+# Python dependencies for the Colab inference and evaluation notebooks.
+# Install Tesseract 5 and its English language data separately with apt.
+# Keep the Colab-provided CUDA-enabled torch/torchvision builds when available.
 numpy
 opencv-python
 pandas

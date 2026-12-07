@@ -51,6 +51,8 @@ if not files:
     raise SystemExit(f"[error] no images in {a.input_dir}")
 for p in files:
     bgr = cv2.imread(p)
+    if bgr is None:
+        raise SystemExit(f"[error] unreadable input image: {p}")
     h, w = bgr.shape[:2]
     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
     if a.mode == "square":
@@ -66,6 +68,7 @@ for p in files:
     if a.mode == "square":
         out = cv2.resize(out, (w, h), interpolation=cv2.INTER_CUBIC)
     name = os.path.splitext(os.path.basename(p))[0] + ".png"
-    cv2.imwrite(os.path.join(a.output_dir, name), cv2.cvtColor(out, cv2.COLOR_RGB2BGR))
+    if not cv2.imwrite(os.path.join(a.output_dir, name), cv2.cvtColor(out, cv2.COLOR_RGB2BGR)):
+        raise SystemExit(f"[error] could not save output: {name}")
     print(f"  {os.path.basename(p)} ({w}x{h}) -> {name}")
 print(f"saved {len(files)} images to {a.output_dir}")
