@@ -144,6 +144,16 @@ The public `runtime_details.csv`, `runtime_summary.csv`, and `runtime_info.txt` 
 
 After copying the files, run `python scripts/summarize_exposure.py`, add its printed table to Results, and update the pending status here. Existing neural outputs can be reused when they match the images, EV settings, and checkpoint. No new training is required.
 
+### Upload directly from Drive using Colab
+
+Mount Drive in Colab, install GitHub CLI, and authenticate with `gh auth login --hostname github.com --git-protocol https --web`, followed by `gh auth setup-git --hostname github.com`. Clone this repository into a fresh Colab directory and run:
+
+```bash
+python scripts/upload_exposure_results.py --project /content/drive/MyDrive/ECE253 --push
+```
+
+The helper validates complete ECM records before copying the 16 named files, generates the pooled summary CSV, and commits only the two result directories and summary. It does not copy `ecm_out` folders or change annotations. Missing/incomplete exports stop the upload before any commit. Public ECM outputs may be in `exposure_results/ecm_out_4EV`; if the CSV lacks ECM records, rerun the final public exposure evaluation using that folder before uploading.
+
 ## Limitations
 
 The dataset is small and degradations are synthetic. Wiener receives the ground-truth PSF, unlike MPRNet. Exposure selection and reporting share scenes; combined evaluation is not strictly independent. Possible overlap of public scenes with pretraining data is not ruled out. Runtime scopes and hardware differ across experiments. Fine-grained combined ablations were not completed. Negative restoration results remain part of the analysis.
