@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "counts": {
+    "ablation_manifest.csv": 504,
+    "ablation_word_results.csv": 2136,
+    "ablation_image_metrics.csv": 504,
+    "extended_word_results.csv": 9078,
+    "extended_image_metrics.csv": 2142,
+    "extended_summary.csv": 510,
+    "modification_contributions.csv": 120
+  },
+  "old_word_records_preserved": 6942,
+  "old_image_records_preserved": 1638,
+  "summary_rows_recomputed": 510,
+  "contributions_recomputed": 120,
+  "comparison_tables_checked": 70,
+  "figures_present": 16,
+  "source_commit": "6ef6f9cab96bbcceb958e6dba3bcc26d57b26c47",
+  "source_scripts_and_original_hashes": "PASS",
+  "input_fingerprint": "PASS",
+  "tesseract_version": "5.5.1",
+  "opencv_version": "5.1.0",
+  "numpy_version": "2.4.6",
+  "restoration_reused": false,
+  "input_source": "Frozen GitHub archive",
+  "limitations": [
+    "Restored/degraded image binaries are not included in this export; pixel hashes cannot be independently verified from this ZIP alone.",
+    "New hybrid runs reuse the original controls from a different session; software versions and timing scopes are not a matched latency benchmark.",
+    "The compound evaluation subset is not strictly independent."
+  ]
+}

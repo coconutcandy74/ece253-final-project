@@ -1,0 +1,8 @@
+file,expected_rows,actual_rows,status
+ablation_manifest.csv,504,504,PASS
+ablation_word_results.csv,2136,2136,PASS
+ablation_image_metrics.csv,504,504,PASS
+extended_word_results.csv,9078,9078,PASS
+extended_image_metrics.csv,2142,2142,PASS
+extended_summary.csv,510,510,PASS
+modification_contributions.csv,120,120,PASS

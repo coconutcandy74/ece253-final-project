@@ -1,0 +1,5 @@
+method,under_blur5,under_blur9,under_blur15,over_blur5,over_blur9,over_blur15
+Wiener → CLAHE,2.0,2.0,1.0,17.0,19.0,27.0
+Wiener → Adaptive,2.0,2.0,1.0,19.0,19.0,27.0
+Modified → CLAHE,1.0,2.0,1.0,17.0,19.0,25.0
+Modified → Adaptive,1.0,4.0,1.0,19.0,19.0,25.0

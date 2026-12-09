@@ -1,0 +1,1430 @@
+{
+  "repository": "https://github.com/coconutcandy74/ece253-final-project.git",
+  "current_script_commit": "6ef6f9cab96bbcceb958e6dba3bcc26d57b26c47",
+  "generation_commit": "6ef6f9cab96bbcceb958e6dba3bcc26d57b26c47",
+  "input_fingerprint": "1cee80d2957f03f1e63847c9a991dae816191262b8d33314d07a04d35c2d5e63",
+  "script_sha256": {
+    "exposure_pilot.py": "6c682423187d4772dbd1f82ed20f59e9d070a8279f8a2ef16a3ca141f0bb7c70",
+    "blur_pilot.py": "5ff930ff65f49347f848117a3c70cbdd7ebbe82a0f3ec1b672bfbf5ae4a345c9",
+    "blur_final.py": "2001cecb1edc8f4cbd82e8e4fdbd26b47ee97153484989b07adbbfddae479bae"
+  },
+  "original_file_sha256": {
+    "/content/ece253-ablation-code-xtpb5lx6/repo/results/motion_blur/scene_manifest.csv": "2a2914dd8bcbdc97478c58aee44881bddfc145fdba8a41b52b0a5091c78dfffe",
+    "/content/ece253-ablation-code-xtpb5lx6/repo/results/motion_blur/protocol.json": "a507dbe31dfe411b54305997b4f1779a0a8104c2fa525ab463c3b0ccf33c9f12",
+    "/content/ece253-ablation-code-xtpb5lx6/repo/results/combined_artifacts/combined_manifest.csv": "1b7ab53491325039b722abf7f9b1b9c5da07d9d7a4ffffbf76ad69cb3a799488",
+    "/content/ece253-ablation-code-xtpb5lx6/repo/results/combined_artifacts/combined_protocol.json": "5b8b1806b8c142ff71b5c28b101090962fc144e32396b08560e5833f1ea749a3",
+    "/content/ece253-ablation-code-xtpb5lx6/repo/results/combined_artifacts/restoration_protocol.json": "d15a7cd006d2b6c9455dbc8ffab318821f01266f17b8001ca30841bfa5995328",
+    "/content/ece253-ablation-code-xtpb5lx6/repo/results/combined_artifacts/combined_word_results.csv": "2a7417de3da48e3fe5d5b1f6b86b8c253192c5e9e882728ed65dba4ab79e33c9",
+    "/content/ece253-ablation-code-xtpb5lx6/repo/results/combined_artifacts/combined_image_metrics.csv": "8a24403b45c7ebbbe77a7f267dc89cae7a95b84832a3444a6448b3e47c972b0b"
+  },
+  "degraded_image_pixel_sha256": {
+    "under_blur5/icdar_100": "c0353e63741297eb90a569812fa0dc72946657e50467557638e40524e9540a5e",
+    "under_blur5/icdar_118": "1b268e5c716c7672d63793e93b21507e12a4d84a9952c72d4ef65008f7f4e467",
+    "under_blur5/icdar_151": "017a02debc87412ed4384bed7e9a639d2f4e8d0162152d2db0e34e46c923d4d7",
+    "under_blur5/icdar_164": "99914a90a940d1311e57ca998bcc165491ee492504032c8b58a81ad1a72c286e",
+    "under_blur5/icdar_175": "a938f4d964f8ebb6ca8a39312d8dfbc522183717f9dd3c8cf8586ed8297ab8dd",
+    "under_blur5/icdar_187": "32b8415b7a4824bc54fd0f60ed9ffd7b8bcaf4770701558acfed53510091e89c",
+    "under_blur5/icdar_213": "3e7c39f29ca533b959a353aa00e5c099317eab1412adf3b3ef62b2c332e661f5",
+    "under_blur5/icdar_214": "4627e5d0302025be8f56bf93feed6ba0415549efe6a0bdec59eac069975322d9",
+    "under_blur5/icdar_222": "dcd706c1a4c9df4dbc4bf1f364e476f780602c9aa9428adfbc1c03e8862e41db",
+    "under_blur5/icdar_302": "04d149ac7ce138551333419b619771cecec6d4c8e993daaf58ac6129f77c7dbb",
+    "under_blur5/icdar_323": "4e88b360e3d85f529cf34ca6c82f941731b3cf1bd47b2c174293b51cad7ea315",
+    "under_blur5/personal_1": "f195fd76e55e6d2ce1be4095d4155847298f48f2bcd129b4bf66a1090828b801",
+    "under_blur5/personal_10": "333154204fbd3c62ecf7d7e9194a4089ceb5208851b4a7968ee9aa4b314913b8",
+    "under_blur5/personal_11": "b862ddc5f518cdcb101ebf00aead4f4b47d8a435914294d66ea6edf8c3235905",
+    "under_blur5/personal_13": "6b8279b475f88d90116c9775c77eb74d449f079718669e10606d68283d696e5f",
+    "under_blur5/personal_2": "94c44582c1c7f462c8ce0ab2e1745348a7445313a6731d6c50253ea7fc6c5cdc",
+    "under_blur5/personal_3": "404183db4a36a7cc38bd88cb53a5ba89915d73c49bc0e224698d8e7c2ef9758a",
+    "under_blur5/personal_4": "959eb52387c68a1fb3054c32aabf677a6b2fb3fdd83614d7ae24534c1ecc92c0",
+    "under_blur5/personal_5": "0607b47a403176eebe1b9f592afab241597f8ae8b3c687517153acec29f88a98",
+    "under_blur5/personal_6": "038fbbfa269fa42b68862b179210fceb3b5fa9162f32e3b8229af2fa751cfb7b",
+    "under_blur5/personal_7": "333070f52bdbd2cdd53b38c5e54e83ff57139d004a2e8ecf01e53a96ccb92edd",
+    "under_blur9/icdar_100": "47241202ee286bdd1dd8008a36f1f2a7e60e00332f1627f1e8a535bb50b7899f",
+    "under_blur9/icdar_118": "b2c5920a9d3f69366241f82a8482d577bf6b378b18519693021c1ae8dbe8f02a",
+    "under_blur9/icdar_151": "066e956885e1cfeb84d57816d6c2dbbdbbdf9b8f8ac89d04caf31ef43beeeeec",
+    "under_blur9/icdar_164": "e0a0a0cb1748aee6f548887992b703e5827d929ecd50a0f16989291e71a524fe",
+    "under_blur9/icdar_175": "5e05aed2a1f9095b20ddefa31c9d2cd104b49c2615940392c5400e4088743167",
+    "under_blur9/icdar_187": "07c5850766f46f34c82559e2a09e106a5960bc69a810db07df19c09b183d0af6",
+    "under_blur9/icdar_213": "af6acbd60de78eb65e4ee88829ae87f27d19166734d87c0d2b70b6e7ce976b35",
+    "under_blur9/icdar_214": "2ae6d046114317b1a0153629dc5864064b35dcc0c8dee7ac5a92728c1d3c9581",
+    "under_blur9/icdar_222": "2ae3d549695fa20b20f3c6b5806205f261581b55b1d93f7ad3005fe33f448edd",
+    "under_blur9/icdar_302": "0cebb7019aa54356ac607f49b4f28060dfca73cdd7777308344dc663666456af",
+    "under_blur9/icdar_323": "51990825596651ab732af002e014b77c40a4d9268b436444da661f88b7059b19",
+    "under_blur9/personal_1": "d833c6de2e3ddd7bc40bd577254c93e8aca24c61f532d3dc94ed5d7885db361a",
+    "under_blur9/personal_10": "77fdf6b731a4039bb98fc3a96c5cf34eb781b538e38c5bce82455f8051d1b44c",
+    "under_blur9/personal_11": "3bb142d80fd632e7e6817cef621af83e4677429ff71e35684a53634a762dae35",
+    "under_blur9/personal_13": "9d7e201bf282b705dad3e6f95c4d852433c00c073473d31a747d63412593a340",
+    "under_blur9/personal_2": "3a7ba0633813b5eb2282fc9abfce2d6b73f52f35982aeef683af4c4eb39f2d47",
+    "under_blur9/personal_3": "dd272125abfe47fdb0c24f3f3f9b0f2139c885061c47753d6dfb9b8119e4847c",
+    "under_blur9/personal_4": "31e7b43a846bd16b2e8cb8e0252a2ae4f537e68e5675a1d556bc7cace35d4f47",
+    "under_blur9/personal_5": "23a9da1c7c061f29fd5821a3952e0eb528509d4f454d101ad57628d8cb3784f0",
+    "under_blur9/personal_6": "6cb59b6a550b9be2b57a0b76c03b197ea87a5fecc823e980e04bffd624b3b201",
+    "under_blur9/personal_7": "0e3c8af6b5d5b609810cd08d1f4819a110983b08a6f62fcd0b23b0bb26c5840d",
+    "under_blur15/icdar_100": "740b208e2f40cb6468ff4a94754fd539121878b5860a94a116eb43c173372baa",
+    "under_blur15/icdar_118": "cb8eef355286f7d49013ef1c3ac04f2ef66ededbaaa4239b805364ae8f936231",
+    "under_blur15/icdar_151": "8ba69bead11d2e3654ac8b633b6ff464b4bde2089439f39b7d8bbd50b5a715d1",
+    "under_blur15/icdar_164": "7b265e3752f5fb1e4f28a2fef6f883b0013519e43d53874efc649bf1cb42a715",
+    "under_blur15/icdar_175": "419f40e7f9fda7172e738b8df1c0c380e56fd396b22fcee7dda4be97bb3315cd",
+    "under_blur15/icdar_187": "f922ab56f57269a7793a2cf4826dbb2af5361b26cf9d13443aa3c41c62e30369",
+    "under_blur15/icdar_213": "8519718f0dcbbd2bcf972730e7a75dd23ada829ce20401cbbaed20d34b293d2c",
+    "under_blur15/icdar_214": "f6f4dde95fffe9f756a85f9b439a0f1e72e27df6428d703a814c430c2371e990",
+    "under_blur15/icdar_222": "a44859e8b2ec6501de54ad1f909d8338035b67876494b93277221625e06d35ee",
+    "under_blur15/icdar_302": "9c3b5ab60cb97c5200fd5f2c9dbeca0a08aa0402cffb28d6d8fd84355b83dc06",
+    "under_blur15/icdar_323": "d7551e5fbdb02ab966354f14d84b0e28994b9d27e7f5e7d1c522930cdf0a024d",
+    "under_blur15/personal_1": "51925bdbadbd21e3e68f154ec6842f6c6ec7dad574ac0690c9a85e0734dee1af",
+    "under_blur15/personal_10": "420b5ec9e8915603ef12d3cc2269c7d427fd46579ed1fbae0623c055e2e4312f",
+    "under_blur15/personal_11": "a416c0c675b2b895b7e04a1a8674a978720a5172f44242e86ca45d4b4c62b343",
+    "under_blur15/personal_13": "b0edf2f8b26197e49c7d735bd22d1c43fc4144844cf5e29d8f5d44878f60189e",
+    "under_blur15/personal_2": "705b8f944688ff79deb5c9f272b401a571f316c181b2db5d172a2940bb388183",
+    "under_blur15/personal_3": "f23287c95dfa438a8d2360fef919a0056b401f2e8084ce2dc1c9f1983efaeb37",
+    "under_blur15/personal_4": "fe518f29c25d7f2c38bebfbcfed4a968fab37311d6316715a7367f3541b628be",
+    "under_blur15/personal_5": "e66b6a4ab0d6c3b32df28117f35e50c1420858fedc5fd5ea39bc99115fe22ea4",
+    "under_blur15/personal_6": "3d8f61f23f6058257b237e165e3c77a7409564fbec4fc218d17f117040b740d8",
+    "under_blur15/personal_7": "0ff24fdc23d019527059f816ff1502af597a3290233830fc2fa1f5c38143904c",
+    "over_blur5/icdar_100": "62b61d8c59e17b77e1bde25f01fd6977ae5520df4836a88717b1805ec0141d8f",
+    "over_blur5/icdar_118": "fe4529fede34462d85c23ba4e019370d44f15bf596512ebc49e0f35ff7424c48",
+    "over_blur5/icdar_151": "2da58f32c52a93b55e8b537e223f34b12f1a5ebd91cc4cf3131a489a6ee96ef2",
+    "over_blur5/icdar_164": "55038fad41dfec0ec1df6e19ac9357feb7a7187b7c834e8614336c1c18862bc3",
+    "over_blur5/icdar_175": "76b88d6cf2ca38edfcad7326ee0d0d34da38b6fded30abaee79702be1c503485",
+    "over_blur5/icdar_187": "bf86d01c0e133bb0926d5cd3beb8325eb18c6b0b857e17ef8fa75924b0429e6e",
+    "over_blur5/icdar_213": "7f5a5a8424f806f68d93ce79fe643b2d56cc49d88cbd6ba65bf44bb2f7ff43dd",
+    "over_blur5/icdar_214": "df5dc2ef67b69acb421fbb990c71f48d8d679f6e53f54b7d17c17d38ac8c55a1",
+    "over_blur5/icdar_222": "39a3e95edf62905822b18e298b2664c8a05c2bc691d9e8a80c68791f6ac5c928",
+    "over_blur5/icdar_302": "35b65b3140e2ca3b6da5d474dc6eb2d602741a8a67b28872973eaf8776fe7589",
+    "over_blur5/icdar_323": "f3ee00a009f117821a6cdf32dcde947f33dfef125c0af76c1598649d3c208629",
+    "over_blur5/personal_1": "9c01a0a3d857c7a119e46db54c43b6f0f1da4e18c8be3b4d546c96925b559da5",
+    "over_blur5/personal_10": "f3493db687a00a601d63e0295bac27e2abe535da9eb1a0bdbaa9208e2c5e53c7",
+    "over_blur5/personal_11": "9e9e82868c10162c533af9f7870844ea736aa5f5699cc99907a1f0501c4f5ef6",
+    "over_blur5/personal_13": "dd6430dc29a95e6385795eb2fd94674de4c353a954031e64df3ed5ce1a54b6e7",
+    "over_blur5/personal_2": "df41dcd9f4f1225c22b405246c312f524bcff2dbcae43f253b5d1ba97ce0238f",
+    "over_blur5/personal_3": "4dde54e081eb47e085f108362cee9ce3869f2c0e2b6a47c64fa8318a6b269f5f",
+    "over_blur5/personal_4": "a8e534feabce19d6798ed491cce456ba1881e1ce8c8d9a6aaa97482efde3bdd3",
+    "over_blur5/personal_5": "7f048258d95b9048beac03dd8d72299becd4c22c2cc24e34bb3d5f2b903f54f5",
+    "over_blur5/personal_6": "5ce9ac8b6ca7f98cefef9d2cc4b485e3207a6d1f3602ee4275f1c6bb34b8caa4",
+    "over_blur5/personal_7": "70517db8cc42dd05e0bfd24b1dde40d89ca327db450f5f41cd6c941e0fc61598",
+    "over_blur9/icdar_100": "d957a18928570e4225f065c8dbfa922194112e429d0b083455e84bee45010283",
+    "over_blur9/icdar_118": "e0979e7b3fab673762d8a56d337ff198b6a76865ae9154e6c0a8074934df7cb9",
+    "over_blur9/icdar_151": "6a464aff078246017bae28d79e10c93b2a7ce0b45500c0f49498aa51c4e5f910",
+    "over_blur9/icdar_164": "a5c60e50156cff6adb232e2565968e2a9df427b2ff19461fa5d4fbb245f0b30c",
+    "over_blur9/icdar_175": "be4841c4708bf785cb6fd84e437ad9d968d5a8131d0b61f618d627819b54ff78",
+    "over_blur9/icdar_187": "12accab470c673215dc5aa401f4646b30a57e0875d345405dcd5d3dbc83743a4",
+    "over_blur9/icdar_213": "498826df7f40b108a07ad136da8fc2cc393bd76e9538411329ad890c752e429c",
+    "over_blur9/icdar_214": "71f146b70d3b3ef0e8c1706bc9a6923e0483b44332b150aa8f34a342b9fe33b1",
+    "over_blur9/icdar_222": "e0a47e00a6649f55a87c39b0c90dacc21b38282db22e4d32836e176b6f397ac1",
+    "over_blur9/icdar_302": "5acef7cd3211f0b4097713b49840be496ec26407b904bd3d4ab193f7b2b3a47f",
+    "over_blur9/icdar_323": "a1745c7e2591e21598f2c3c15af7cb29b9bd6b5064067649f9e15639ad241252",
+    "over_blur9/personal_1": "89809406aa9e7c69ad6c624d7655d8c36bbc0c012891b46eef911177342710bc",
+    "over_blur9/personal_10": "590170a0ff7b2bb920ad5775f7e7fc8417380f8a0bfc23db89cfd90fdcd60cac",
+    "over_blur9/personal_11": "ea9d76218df9f349e67b57c1416c895ed01ba3282f7040add1e057b103c6923c",
+    "over_blur9/personal_13": "64e4cc2d3b2b2e598774d6e4e549a93c290855428a9b28c8271aec7bc5706f18",
+    "over_blur9/personal_2": "bf498867aa624394555ac226a61250691ccc4f8cf11f9d3a9c5e4b5182a5e06f",
+    "over_blur9/personal_3": "7f8b95222ea5d97d663c99f0554c1548160dbc0d8351ce18605d06d298da7d53",
+    "over_blur9/personal_4": "faf0ab9faf6a3436baea36b70c9db6f0d06a8a4356326fcac2a1102239850be3",
+    "over_blur9/personal_5": "1a189eb23f9e3987406848741935d719b14e72c72b93699ac75f3284f0528afb",
+    "over_blur9/personal_6": "676428ee8407791dc0e445ff93e504c74c65ff4538b27879df5b61d7dbb90975",
+    "over_blur9/personal_7": "c866e4021d48589f10b59b03fbff0343f7fa1dae130526619aae6fe863a61390",
+    "over_blur15/icdar_100": "4f3de065098f55c2937e83e8fc5c9917f83db60f912f5660ceda550937a1cf83",
+    "over_blur15/icdar_118": "fe5ab805bab407ec50d6150f7ec1257b91767b55db013284bd7a3239bd44ea53",
+    "over_blur15/icdar_151": "c4b963b083c55981eaffe6d7d1f1f3dc77107eaf6762c2afcf7506f1fcf5b648",
+    "over_blur15/icdar_164": "9d41e0d94ce7b928abaffe7a0b9ccca534aa8e429fff41bee8ea712675952d6c",
+    "over_blur15/icdar_175": "dbca5ba34ecab8e7e203f0064f3b460482f4a614efe07d6960e21b176ed05ace",
+    "over_blur15/icdar_187": "0760b8688c93483e1c7d33ea31f08d107026acba5342e8617ddee9963e1ece5a",
+    "over_blur15/icdar_213": "6f67f1c2ccb25ff29ff08bbd76b29265c1636562189655227b1d89dc9f57a459",
+    "over_blur15/icdar_214": "3fdf1d5aee01fadd6171a11ce2fe67f96c813c21e594282cb8b335155b4ba95c",
+    "over_blur15/icdar_222": "51dfb0f10253beb5483459aa5aa2d5ebd4ffea3fc0ec320ca2cb1e7ddef0f283",
+    "over_blur15/icdar_302": "66f7d8f77f9559c6dfbf74fb16312c2d14aa22b99cff61fb377e15bd67fcc41d",
+    "over_blur15/icdar_323": "390d35d99b4d833aa932d768ad7382264456e53d5c409a820da343816193ac8f",
+    "over_blur15/personal_1": "fbfdfe8e538c6b7217d89dd4bfba30b1f91ca6d91c82ce9007bc30358775d167",
+    "over_blur15/personal_10": "22772cac4adf92773400d59e233aab461965ab9d7e665f94653a48ab29c7c4d8",
+    "over_blur15/personal_11": "0c726c17185100917a46d57f75bf7672c8349e83f451d30a235c125700fdde4c",
+    "over_blur15/personal_13": "3d217db3f14ebf8d0106c4446341ce1162b9e5e2dbac6d17d57346ad21beec9c",
+    "over_blur15/personal_2": "0cd16ccc857b4dcafb7865b6dbd5e5bb29bfef47b69fc56040e62c4cd255b6b6",
+    "over_blur15/personal_3": "7656cdff667daef453cea65320ca2ec9126e84f0d10be5cc1809b0ec9b382194",
+    "over_blur15/personal_4": "de863a92c1314a9818ab08c0b19f03a12bd6df7238a1004cc91a4f3d58b250fd",
+    "over_blur15/personal_5": "239fe41722854207deec396cebddf0d0d2163c2b510b005da7deb3f138d34477",
+    "over_blur15/personal_6": "bcc88ce9eb09a0663453d3fa630e213be04c3def26992219b7f1a4dac6e77365",
+    "over_blur15/personal_7": "7a5748212c78ee707932af6bc94cbdac8b734dabe5e8a706dbf1161700452c4f"
+  },
+  "reference_pixel_sha256": {
+    "icdar_100": "7eb11290f258019dad6536ab94b604a87f32f10fffdb9c642871167b14d05aba",
+    "icdar_118": "45ea0206063b2dfb1cbf9d48ab8444cf787881346f9d97a8d0c9d409d9729bed",
+    "icdar_151": "461b239bfd8da54d0a26931b60dbdb4a9c58da472e868925d3b0e0d985cb53d6",
+    "icdar_164": "e10aa7cbc01d8da94381dcfd6447151c4ff4c623acfe952263a0be7d50a79c6d",
+    "icdar_175": "4833f51adc6b1685d5aaeede88e048e838fff9ea531d8e0cf8909ba8fe3f3474",
+    "icdar_187": "d30ae4aa52b9cd8f7be99fd5426829bb83929d298b2667d3d28cbc95876af16a",
+    "icdar_213": "8fbbc51f0f84924d2a6084bb53326bfd9ce26521f6da7ba47eab81d20074984b",
+    "icdar_214": "75de5bc559dad69bb88d2b68140e3718a0a9a9a945ef1e09628e766964d16c20",
+    "icdar_222": "2a558d9c4f4d10b145bcc09255300e1618ff115ff9e59aa1593b96aa634c550a",
+    "icdar_302": "b4509b4f3860a97e4520b15a13edc60c22b078ae45d64300092a5bb1380c2c7e",
+    "icdar_323": "e1167f6c2c30af8ae84078f9e69a52706690e58820ec667e346615059cc08d84",
+    "personal_1": "1655bb2d7a6cd441faef700f48e2135df0ad7b5b3eb52547c9b52b8ca70ad37a",
+    "personal_10": "514e8c5afd4bf2d3b8fad7c462962870b03461ab29ec67949a89782f89d11798",
+    "personal_11": "f692a8e8d3f1bbbca0213010409107787e21a62e58c97728d118b11a98cf5b02",
+    "personal_13": "0b15fa4171a8bd9d21f22f14cf7e07c8457159f4a144497558eb29d28c877751",
+    "personal_2": "3caabf291371bfe21b44ce168467397fed305ab4066b245d660f77510f1dfb87",
+    "personal_3": "048fc776c8268f310b364e2b04e5b17b4e3312bcbba694c60be19b9ece738d57",
+    "personal_4": "38ac557e57d031dc65302b80299a2c30e103920124232f35c72933c8f836a8da",
+    "personal_5": "aac52024617501e566c5d9a91a265b59cc9a7c16071b1027f5121263fdedc3a3",
+    "personal_6": "40519f9c85ba2cfb5dc5686263e4b1eb6fecba69720d9dfc2994239f50380c05",
+    "personal_7": "cea226f20bd592819257ed8df91bc2c75214d9b8bd30f88a3c6466a0aa69326d"
+  },
+  "eligible_annotations": [
+    {
+      "scene": "icdar_100",
+      "word_idx": 0,
+      "box": [
+        158.0,
+        128.0,
+        411.0,
+        181.0
+      ],
+      "gt": "Footpath"
+    },
+    {
+      "scene": "icdar_100",
+      "word_idx": 1,
+      "box": [
+        443.0,
+        128.0,
+        501.0,
+        169.0
+      ],
+      "gt": "To"
+    },
+    {
+      "scene": "icdar_100",
+      "word_idx": 2,
+      "box": [
+        64.0,
+        200.0,
+        363.0,
+        243.0
+      ],
+      "gt": "Colchester"
+    },
+    {
+      "scene": "icdar_100",
+      "word_idx": 3,
+      "box": [
+        394.0,
+        199.0,
+        487.0,
+        239.0
+      ],
+      "gt": "and"
+    },
+    {
+      "scene": "icdar_100",
+      "word_idx": 4,
+      "box": [
+        72.0,
+        271.0,
+        382.0,
+        312.0
+      ],
+      "gt": "Greenstead"
+    },
+    {
+      "scene": "icdar_118",
+      "word_idx": 0,
+      "box": [
+        57.0,
+        92.0,
+        392.0,
+        158.0
+      ],
+      "gt": "professional"
+    },
+    {
+      "scene": "icdar_118",
+      "word_idx": 1,
+      "box": [
+        52.0,
+        168.0,
+        365.0,
+        288.0
+      ],
+      "gt": "Java"
+    },
+    {
+      "scene": "icdar_118",
+      "word_idx": 2,
+      "box": [
+        50.0,
+        322.0,
+        232.0,
+        393.0
+      ],
+      "gt": "Web"
+    },
+    {
+      "scene": "icdar_118",
+      "word_idx": 3,
+      "box": [
+        258.0,
+        321.0,
+        617.0,
+        394.0
+      ],
+      "gt": "Services"
+    },
+    {
+      "scene": "icdar_151",
+      "word_idx": 0,
+      "box": [
+        219.0,
+        170.0,
+        283.0,
+        184.0
+      ],
+      "gt": "Drivers"
+    },
+    {
+      "scene": "icdar_151",
+      "word_idx": 1,
+      "box": [
+        290.0,
+        172.0,
+        327.0,
+        188.0
+      ],
+      "gt": "stop"
+    },
+    {
+      "scene": "icdar_151",
+      "word_idx": 2,
+      "box": [
+        335.0,
+        170.0,
+        374.0,
+        184.0
+      ],
+      "gt": "here"
+    },
+    {
+      "scene": "icdar_151",
+      "word_idx": 3,
+      "box": [
+        237.0,
+        192.0,
+        271.0,
+        206.0
+      ],
+      "gt": "and"
+    },
+    {
+      "scene": "icdar_151",
+      "word_idx": 4,
+      "box": [
+        279.0,
+        194.0,
+        334.0,
+        210.0
+      ],
+      "gt": "report"
+    },
+    {
+      "scene": "icdar_151",
+      "word_idx": 5,
+      "box": [
+        340.0,
+        194.0,
+        356.0,
+        206.0
+      ],
+      "gt": "to"
+    },
+    {
+      "scene": "icdar_151",
+      "word_idx": 6,
+      "box": [
+        213.0,
+        214.0,
+        315.0,
+        230.0
+      ],
+      "gt": "Warehouse"
+    },
+    {
+      "scene": "icdar_164",
+      "word_idx": 0,
+      "box": [
+        252.0,
+        178.0,
+        314.0,
+        214.0
+      ],
+      "gt": "No"
+    },
+    {
+      "scene": "icdar_164",
+      "word_idx": 1,
+      "box": [
+        332.0,
+        176.0,
+        594.0,
+        214.0
+      ],
+      "gt": "admittance"
+    },
+    {
+      "scene": "icdar_164",
+      "word_idx": 2,
+      "box": [
+        291.0,
+        233.0,
+        551.0,
+        271.0
+      ],
+      "gt": "Authorised"
+    },
+    {
+      "scene": "icdar_164",
+      "word_idx": 3,
+      "box": [
+        248.0,
+        291.0,
+        481.0,
+        339.0
+      ],
+      "gt": "Personnel"
+    },
+    {
+      "scene": "icdar_164",
+      "word_idx": 4,
+      "box": [
+        501.0,
+        290.0,
+        600.0,
+        337.0
+      ],
+      "gt": "only"
+    },
+    {
+      "scene": "icdar_175",
+      "word_idx": 0,
+      "box": [
+        78.0,
+        395.0,
+        104.0,
+        410.0
+      ],
+      "gt": "No"
+    },
+    {
+      "scene": "icdar_175",
+      "word_idx": 1,
+      "box": [
+        112.0,
+        395.0,
+        192.0,
+        414.0
+      ],
+      "gt": "footway"
+    },
+    {
+      "scene": "icdar_175",
+      "word_idx": 2,
+      "box": [
+        74.0,
+        416.0,
+        101.0,
+        432.0
+      ],
+      "gt": "for"
+    },
+    {
+      "scene": "icdar_175",
+      "word_idx": 3,
+      "box": [
+        109.0,
+        417.0,
+        151.0,
+        432.0
+      ],
+      "gt": "450"
+    },
+    {
+      "scene": "icdar_175",
+      "word_idx": 4,
+      "box": [
+        160.0,
+        417.0,
+        192.0,
+        435.0
+      ],
+      "gt": "yds"
+    },
+    {
+      "scene": "icdar_187",
+      "word_idx": 0,
+      "box": [
+        190.0,
+        130.0,
+        404.0,
+        181.0
+      ],
+      "gt": "Please"
+    },
+    {
+      "scene": "icdar_187",
+      "word_idx": 1,
+      "box": [
+        231.0,
+        205.0,
+        362.0,
+        253.0
+      ],
+      "gt": "lock"
+    },
+    {
+      "scene": "icdar_187",
+      "word_idx": 2,
+      "box": [
+        171.0,
+        277.0,
+        268.0,
+        323.0
+      ],
+      "gt": "the"
+    },
+    {
+      "scene": "icdar_187",
+      "word_idx": 3,
+      "box": [
+        291.0,
+        278.0,
+        421.0,
+        335.0
+      ],
+      "gt": "gate"
+    },
+    {
+      "scene": "icdar_213",
+      "word_idx": 0,
+      "box": [
+        35.0,
+        120.0,
+        390.0,
+        222.0
+      ],
+      "gt": "HSBC"
+    },
+    {
+      "scene": "icdar_213",
+      "word_idx": 1,
+      "box": [
+        39.0,
+        256.0,
+        131.0,
+        295.0
+      ],
+      "gt": "The"
+    },
+    {
+      "scene": "icdar_213",
+      "word_idx": 2,
+      "box": [
+        350.0,
+        261.0,
+        461.0,
+        300.0
+      ],
+      "gt": "local"
+    },
+    {
+      "scene": "icdar_213",
+      "word_idx": 3,
+      "box": [
+        484.0,
+        262.0,
+        602.0,
+        301.0
+      ],
+      "gt": "bank"
+    },
+    {
+      "scene": "icdar_214",
+      "word_idx": 0,
+      "box": [
+        140.0,
+        72.0,
+        486.0,
+        131.0
+      ],
+      "gt": "Customer"
+    },
+    {
+      "scene": "icdar_214",
+      "word_idx": 1,
+      "box": [
+        126.0,
+        155.0,
+        501.0,
+        229.0
+      ],
+      "gt": "Freephone"
+    },
+    {
+      "scene": "icdar_214",
+      "word_idx": 2,
+      "box": [
+        109.0,
+        242.0,
+        341.0,
+        304.0
+      ],
+      "gt": "Private"
+    },
+    {
+      "scene": "icdar_214",
+      "word_idx": 3,
+      "box": [
+        373.0,
+        243.0,
+        516.0,
+        305.0
+      ],
+      "gt": "Hire"
+    },
+    {
+      "scene": "icdar_214",
+      "word_idx": 4,
+      "box": [
+        172.0,
+        329.0,
+        441.0,
+        397.0
+      ],
+      "gt": "Service"
+    },
+    {
+      "scene": "icdar_222",
+      "word_idx": 0,
+      "box": [
+        74.0,
+        434.0,
+        318.0,
+        504.0
+      ],
+      "gt": "Essex"
+    },
+    {
+      "scene": "icdar_222",
+      "word_idx": 1,
+      "box": [
+        355.0,
+        441.0,
+        644.0,
+        527.0
+      ],
+      "gt": "County"
+    },
+    {
+      "scene": "icdar_222",
+      "word_idx": 2,
+      "box": [
+        682.0,
+        449.0,
+        981.0,
+        523.0
+      ],
+      "gt": "Council"
+    },
+    {
+      "scene": "icdar_222",
+      "word_idx": 3,
+      "box": [
+        383.0,
+        545.0,
+        658.0,
+        605.0
+      ],
+      "gt": "Libraries"
+    },
+    {
+      "scene": "icdar_302",
+      "word_idx": 0,
+      "box": [
+        95.0,
+        180.0,
+        347.0,
+        221.0
+      ],
+      "gt": "DOLLAR"
+    },
+    {
+      "scene": "icdar_302",
+      "word_idx": 1,
+      "box": [
+        387.0,
+        179.0,
+        547.0,
+        220.0
+      ],
+      "gt": "GLEN"
+    },
+    {
+      "scene": "icdar_302",
+      "word_idx": 2,
+      "box": [
+        271.0,
+        251.0,
+        373.0,
+        280.0
+      ],
+      "gt": "AND"
+    },
+    {
+      "scene": "icdar_302",
+      "word_idx": 3,
+      "box": [
+        64.0,
+        309.0,
+        269.0,
+        349.0
+      ],
+      "gt": "CASTLE"
+    },
+    {
+      "scene": "icdar_302",
+      "word_idx": 4,
+      "box": [
+        305.0,
+        307.0,
+        583.0,
+        349.0
+      ],
+      "gt": "CAMPBELL"
+    },
+    {
+      "scene": "icdar_323",
+      "word_idx": 0,
+      "box": [
+        10.0,
+        93.0,
+        260.0,
+        137.0
+      ],
+      "gt": "ANCIENT"
+    },
+    {
+      "scene": "icdar_323",
+      "word_idx": 1,
+      "box": [
+        291.0,
+        99.0,
+        619.0,
+        145.0
+      ],
+      "gt": "MONUMENT"
+    },
+    {
+      "scene": "icdar_323",
+      "word_idx": 2,
+      "box": [
+        98.0,
+        187.0,
+        519.0,
+        271.0
+      ],
+      "gt": "CASTLE"
+    },
+    {
+      "scene": "icdar_323",
+      "word_idx": 3,
+      "box": [
+        40.0,
+        294.0,
+        570.0,
+        370.0
+      ],
+      "gt": "CAMPBELL"
+    },
+    {
+      "scene": "personal_1",
+      "word_idx": 0,
+      "box": [
+        401.92149970708846,
+        227.35559461042766,
+        574.6877562975981,
+        259.1493848857645
+      ],
+      "gt": "Supplemental"
+    },
+    {
+      "scene": "personal_1",
+      "word_idx": 1,
+      "box": [
+        422.91739894551847,
+        261.54891622729934,
+        556.091388400703,
+        286.1441124780316
+      ],
+      "gt": "Instruction"
+    },
+    {
+      "scene": "personal_1",
+      "word_idx": 2,
+      "box": [
+        413.319273579379,
+        301.1411833626245,
+        476.90685413005275,
+        322.1370826010545
+      ],
+      "gt": "Here"
+    },
+    {
+      "scene": "personal_1",
+      "word_idx": 3,
+      "box": [
+        484.70533099004103,
+        294.5424721734036,
+        570.4885764499121,
+        321.5371997656708
+      ],
+      "gt": "Today"
+    },
+    {
+      "scene": "personal_10",
+      "word_idx": 0,
+      "box": [
+        310.1394258933802,
+        241.75278265963678,
+        523.6977152899824,
+        277.1458699472759
+      ],
+      "gt": "Microform"
+    },
+    {
+      "scene": "personal_10",
+      "word_idx": 1,
+      "box": [
+        536.2952548330404,
+        240.55301698886936,
+        706.6619800820152,
+        286.7439953134153
+      ],
+      "gt": "Viewing"
+    },
+    {
+      "scene": "personal_10",
+      "word_idx": 2,
+      "box": [
+        392.92325717633275,
+        293.3427065026362,
+        614.2800234329233,
+        339.5336848271822
+      ],
+      "gt": "Equipment"
+    },
+    {
+      "scene": "personal_11",
+      "word_idx": 0,
+      "box": [
+        306.8390129259694,
+        342.93772032902467,
+        504.17861339600466,
+        375.42655699177436
+      ],
+      "gt": "Mechanical"
+    },
+    {
+      "scene": "personal_11",
+      "word_idx": 1,
+      "box": [
+        524.6345475910693,
+        344.7426556991774,
+        622.7027027027027,
+        376.02820211515865
+      ],
+      "gt": "Room"
+    },
+    {
+      "scene": "personal_11",
+      "word_idx": 2,
+      "box": [
+        643.7602820211515,
+        344.1410105757932,
+        734.0070505287896,
+        376.02820211515865
+      ],
+      "gt": "2097"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 0,
+      "box": [
+        517.2628487518355,
+        262.3906020558003,
+        613.4977973568282,
+        285.69750367107196
+      ],
+      "gt": "OPEN"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 1,
+      "box": [
+        629.2863436123348,
+        263.1424375917768,
+        736.0469897209985,
+        286.44933920704847
+      ],
+      "gt": "WEPA"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 2,
+      "box": [
+        751.0837004405286,
+        263.1424375917768,
+        821.0044052863435,
+        286.44933920704847
+      ],
+      "gt": "APP"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 3,
+      "box": [
+        526.2848751835536,
+        508.24082232011745,
+        605.9794419970631,
+        527.7885462555066
+      ],
+      "gt": "HOLD"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 4,
+      "box": [
+        618.7606461086637,
+        508.99265785609396,
+        719.5066079295153,
+        529.2922173274596
+      ],
+      "gt": "PHONE"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 5,
+      "box": [
+        732.287812041116,
+        510.496328928047,
+        807.4713656387664,
+        530.0440528634361
+      ],
+      "gt": "HERE"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 6,
+      "box": [
+        590.942731277533,
+        542.8252569750367,
+        629.2863436123348,
+        562.3729809104258
+      ],
+      "gt": "TO"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 7,
+      "box": [
+        642.0675477239354,
+        543.5770925110132,
+        700.7107195301028,
+        563.1248164464023
+      ],
+      "gt": "LOG"
+    },
+    {
+      "scene": "personal_13",
+      "word_idx": 8,
+      "box": [
+        714.2437591776799,
+        544.3289280469897,
+        740.5580029368575,
+        563.1248164464023
+      ],
+      "gt": "IN"
+    },
+    {
+      "scene": "personal_2",
+      "word_idx": 0,
+      "box": [
+        428.3713278495887,
+        296.6110458284371,
+        642.556991774383,
+        358.5804935370153
+      ],
+      "gt": "Printer"
+    },
+    {
+      "scene": "personal_3",
+      "word_idx": 0,
+      "box": [
+        528.8065650644783,
+        357.1395076201641,
+        651.854630715123,
+        394.9542790152403
+      ],
+      "gt": "VIDEO"
+    },
+    {
+      "scene": "personal_3",
+      "word_idx": 1,
+      "box": [
+        369.1441969519343,
+        415.3622508792497,
+        681.8663540445486,
+        453.17702227432585
+      ],
+      "gt": "CONFERENCING"
+    },
+    {
+      "scene": "personal_3",
+      "word_idx": 2,
+      "box": [
+        444.1735052754982,
+        473.5849941383353,
+        577.4255568581477,
+        510.79953106682296
+      ],
+      "gt": "BOOTH"
+    },
+    {
+      "scene": "personal_3",
+      "word_idx": 3,
+      "box": [
+        593.6318874560375,
+        473.5849941383353,
+        607.4372801875733,
+        510.79953106682296
+      ],
+      "gt": "1"
+    },
+    {
+      "scene": "personal_4",
+      "word_idx": 0,
+      "box": [
+        413.319273579379,
+        298.1417691857059,
+        674.8681898066784,
+        382.1253661394259
+      ],
+      "gt": "Geisel"
+    },
+    {
+      "scene": "personal_4",
+      "word_idx": 1,
+      "box": [
+        510.5002929115407,
+        395.9226713532513,
+        675.4680726420621,
+        449.3122437024019
+      ],
+      "gt": "West"
+    },
+    {
+      "scene": "personal_5",
+      "word_idx": 0,
+      "box": [
+        280.9682726204465,
+        507.18683901292593,
+        730.9988249118684,
+        569.7579318448884
+      ],
+      "gt": "RECYCLING"
+    },
+    {
+      "scene": "personal_5",
+      "word_idx": 1,
+      "box": [
+        401.2972972972973,
+        579.9858989424207,
+        611.8730904817861,
+        636.5405405405405
+      ],
+      "gt": "ONLY"
+    },
+    {
+      "scene": "personal_6",
+      "word_idx": 0,
+      "box": [
+        185.90834312573443,
+        298.41598119858986,
+        291.1962397179788,
+        346.54759106933017
+      ],
+      "gt": "The"
+    },
+    {
+      "scene": "personal_6",
+      "word_idx": 1,
+      "box": [
+        311.0505287896592,
+        296.6110458284371,
+        696.705052878966,
+        345.94594594594594
+      ],
+      "gt": "International"
+    },
+    {
+      "scene": "personal_6",
+      "word_idx": 2,
+      "box": [
+        188.31492361927144,
+        370.01175088131606,
+        404.30552291421856,
+        419.9482961222092
+      ],
+      "gt": "Politics"
+    },
+    {
+      "scene": "personal_6",
+      "word_idx": 3,
+      "box": [
+        180.49353701527613,
+        444.0141010575793,
+        246.67450058754406,
+        495.75558166862515
+      ],
+      "gt": "of"
+    },
+    {
+      "scene": "personal_6",
+      "word_idx": 4,
+      "box": [
+        261.11398354876616,
+        443.41245593419507,
+        520.4230317273796,
+        508.39012925969445
+      ],
+      "gt": "Whaling"
+    },
+    {
+      "scene": "personal_6",
+      "word_idx": 5,
+      "box": [
+        643.1586368977673,
+        546.2937720329024,
+        728.5922444183313,
+        574.5710928319623
+      ],
+      "gt": "Peter"
+    },
+    {
+      "scene": "personal_6",
+      "word_idx": 6,
+      "box": [
+        780.3337250293772,
+        546.2937720329024,
+        880.8084606345476,
+        575.7743830787309
+      ],
+      "gt": "Stoett"
+    },
+    {
+      "scene": "personal_7",
+      "word_idx": 0,
+      "box": [
+        250.28437132784958,
+        423.55816686251467,
+        576.3760282021151,
+        493.3490011750881
+      ],
+      "gt": "Journals"
+    },
+    {
+      "scene": "personal_7",
+      "word_idx": 1,
+      "box": [
+        692.4935370152762,
+        436.192714453584,
+        925.3301997649824,
+        494.55229142185664
+      ],
+      "gt": "Books"
+    }
+  ],
+  "original_input_source": "Frozen GitHub archive",
+  "degraded_input_sources": {
+    "under_blur5/icdar_100": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_118": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_151": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_164": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_175": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_187": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_213": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_214": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_222": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_302": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/icdar_323": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_1": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_10": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_11": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_13": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_2": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_3": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_4": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_5": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_6": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur5/personal_7": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_100": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_118": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_151": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_164": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_175": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_187": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_213": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_214": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_222": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_302": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/icdar_323": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_1": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_10": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_11": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_13": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_2": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_3": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_4": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_5": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_6": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur9/personal_7": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_100": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_118": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_151": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_164": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_175": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_187": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_213": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_214": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_222": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_302": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/icdar_323": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_1": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_10": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_11": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_13": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_2": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_3": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_4": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_5": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_6": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "under_blur15/personal_7": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_100": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_118": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_151": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_164": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_175": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_187": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_213": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_214": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_222": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_302": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/icdar_323": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_1": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_10": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_11": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_13": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_2": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_3": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_4": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_5": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_6": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur5/personal_7": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_100": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_118": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_151": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_164": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_175": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_187": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_213": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_214": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_222": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_302": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/icdar_323": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_1": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_10": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_11": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_13": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_2": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_3": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_4": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_5": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_6": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur9/personal_7": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_100": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_118": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_151": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_164": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_175": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_187": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_213": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_214": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_222": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_302": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/icdar_323": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_1": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_10": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_11": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_13": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_2": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_3": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_4": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_5": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_6": "Regenerated on CPU from frozen reference, exposure and PSF",
+    "over_blur15/personal_7": "Regenerated on CPU from frozen reference, exposure and PSF"
+  },
+  "reuse_restoration_requested": true,
+  "restoration_reused": false,
+  "cache_provenance": "generated_in_this_run",
+  "restoration_reuse_note": "A reused legacy cache has unknown generation commit/environment; validation is not proof of its generation provenance.",
+  "tesseract_version": "5.5.1",
+  "opencv_version": "5.1.0",
+  "numpy_version": "2.4.6",
+  "pandas_version": "2.2.3",
+  "python_version": "3.13.18",
+  "opencv_threads": 2,
+  "ocr_workers": 2,
+  "combined_protocol": {
+    "seed": 253,
+    "exposure_levels_ev": {
+      "under": -4,
+      "over": 4
+    },
+    "blur_lengths": [
+      5,
+      9,
+      15
+    ],
+    "degradation_order": [
+      "exposure",
+      "motion_blur"
+    ],
+    "selected_K": {
+      "wiener": 0.01,
+      "pad": 0.01,
+      "padtaper": 0.01
+    },
+    "common_K": 0.01,
+    "psf_angles": {
+      "icdar_100/5": 7.285433596064577,
+      "icdar_100/9": 178.13926005600854,
+      "icdar_100/15": 118.36540446682035,
+      "icdar_118/5": 7.0930021039545155,
+      "icdar_118/9": 105.63761383772331,
+      "icdar_118/15": 171.03256324353924,
+      "icdar_151/5": 36.40563330614285,
+      "icdar_151/9": 21.285487457858352,
+      "icdar_151/15": 148.55084139934283,
+      "icdar_164/5": 106.18728702364024,
+      "icdar_164/9": 21.24119175764159,
+      "icdar_164/15": 21.130885813667554,
+      "icdar_175/5": 48.77879413070271,
+      "icdar_175/9": 23.79744308401512,
+      "icdar_175/15": 73.016264750534,
+      "icdar_187/5": 161.72919585012465,
+      "icdar_187/9": 176.83810678360922,
+      "icdar_187/15": 140.56728729407752,
+      "icdar_213/5": 49.16172952331484,
+      "icdar_213/9": 143.72892445008927,
+      "icdar_213/15": 62.16203264763344,
+      "icdar_214/5": 37.7879828763014,
+      "icdar_214/9": 42.361979998356745,
+      "icdar_214/15": 92.08646130937736,
+      "icdar_222/5": 54.35107875048762,
+      "icdar_222/9": 125.90640463110678,
+      "icdar_222/15": 101.13630222436088,
+      "icdar_302/5": 5.424316899225063,
+      "icdar_302/9": 75.43489810225367,
+      "icdar_302/15": 37.87106796596396,
+      "icdar_323/5": 135.2895064270677,
+      "icdar_323/9": 3.5103618158318284,
+      "icdar_323/15": 88.44552754720912,
+      "personal_1/5": 31.13877467574475,
+      "personal_1/9": 83.15506865738794,
+      "personal_1/15": 75.91501967054728,
+      "personal_10/5": 115.53717377207181,
+      "personal_10/9": 179.27655620361446,
+      "personal_10/15": 74.25912580814457,
+      "personal_11/5": 138.64879514015263,
+      "personal_11/9": 117.09152484048185,
+      "personal_11/15": 69.55986745454723,
+      "personal_13/5": 84.2318747030751,
+      "personal_13/9": 98.67046787375317,
+      "personal_13/15": 55.4119331313331,
+      "personal_2/5": 44.820020943711086,
+      "personal_2/9": 133.1613709662271,
+      "personal_2/15": 163.02576554414856,
+      "personal_3/5": 91.04730622816199,
+      "personal_3/9": 20.470326127663206,
+      "personal_3/15": 167.24162641703205,
+      "personal_4/5": 40.637624638083935,
+      "personal_4/9": 159.0266676865632,
+      "personal_4/15": 96.91154025989721,
+      "personal_5/5": 158.92935091179223,
+      "personal_5/9": 108.91681037294353,
+      "personal_5/15": 86.8729936017384,
+      "personal_6/5": 160.4496593417375,
+      "personal_6/9": 1.4734071345686761,
+      "personal_6/15": 6.134077851798885,
+      "personal_7/5": 49.10756804357025,
+      "personal_7/9": 176.31979977049974,
+      "personal_7/15": 109.47702023449622
+    },
+    "total_scenes": 21,
+    "total_words": 89,
+    "total_conditions": 6,
+    "total_images": 126,
+    "split_source": "blur_results_final/scene_manifest.csv"
+  },
+  "restoration_protocol": {
+    "exposure_parameters": {
+      "ICDAR": {
+        "clip": 2,
+        "tiles": 8,
+        "a": 1.0,
+        "sigma": 3
+      },
+      "Personal": {
+        "clip": 1,
+        "tiles": 8,
+        "a": 1.0,
+        "sigma": 3
+      }
+    },
+    "wiener_K": 0.01,
+    "modified_wiener_K": 0.01,
+    "modified_wiener_padding": true,
+    "modified_wiener_taper": true,
+    "methods": [
+      "untreated",
+      "clahe_only",
+      "wiener_only",
+      "adaptive_only",
+      "modified_only",
+      "conv_E_D",
+      "conv_D_E",
+      "prop_E_D",
+      "prop_D_E"
+    ],
+    "parameter_selection": "Frozen parameters from individual experiments"
+  },
+  "original_ocr_protocol": "--oem 1 --psm 8 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+  "original_crop_protocol": {
+    "margin": 0.15,
+    "height": 64,
+    "pad": 12
+  },
+  "new_methods": {
+    "abl_A_W": "Adaptive CLAHE → Wiener",
+    "abl_W_A": "Wiener → Adaptive CLAHE",
+    "abl_C_M": "CLAHE → Modified Wiener",
+    "abl_M_C": "Modified Wiener → CLAHE"
+  },
+  "test_note": "Original evaluation subset; not strictly independent for combined artifacts.",
+  "runtime_note": "New traditional restoration times exclude OCR and file I/O; old times have different sessions/scopes. Learned subgroup times reuse condition batch means."
+}
