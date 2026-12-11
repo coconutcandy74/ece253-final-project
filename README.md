@@ -6,6 +6,8 @@ Zhuoting Yang and Linglin Shuai
 
 Final report: [PDF](docs/ECE253_Final_Report.pdf) · [editable LaTeX source](docs/ECE253_Final_Report_Source.zip).
 
+The submission edition includes an editable workflow diagram, recognition and fidelity evaluation paths, paired qualitative examples, and the completed component ablation. Repeated protocol caveats are consolidated, and related figures and tables are grouped. This editorial revision preserves the archived data, numeric result tables, experimental settings, conclusions, and 50/50 contributions.
+
 ## Overview
 
 We evaluate whether restoring degraded images improves downstream scene text recognition. Full images are restored before identical annotated word crops are evaluated with fixed Tesseract 5. Restoration models use pretrained checkpoints without training or fine-tuning.
